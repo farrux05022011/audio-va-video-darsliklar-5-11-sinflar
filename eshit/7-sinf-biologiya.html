@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>7-sinf Biologiya | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="7-sinf Biologiya darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Biologiya uchun yashil ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #16a34a, #15803d 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(22, 163, 74, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #16a34a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #15803d;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #16a34a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #16a34a;
+        }
+        
+        .topic-link:hover {
+            background: #dcfce7;
+            color: #16a34a;
+            transform: translateX(5px);
+            border-left-color: #15803d;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #16a34a;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .practice-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .lab-badge { background: #8b5cf6; color: white; }
+        .project-badge { background: #ef4444; color: white; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="7-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>7-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">7-sinf Biologiya</h1>
+                <p class="class-subtitle">11 bob, 40+ mavzu - Video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- I BOB. TIRIK ORGANIZMLARNING XILMAXILLIGI -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">I</div>
+                <h2 class="chapter-title">I BOB. TIRIK ORGANIZMLARNING XILMAXILLIGI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.1. Biologiya – hayot haqidagi fan</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.2. Tirik organizmlarning xilmaxilligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.3. Bakteriyalar. Protoktistalar. Zamburug'lar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.4. O'simliklarning xilmaxilligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.5. Urug'li o'simliklar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">I</div>
+                <h2 class="chapter-title">I BOB DAVOMI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.6. Umurtqasiz hayvonlarning xilmaxilligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.7. Umurtqali hayvonlar: Baliqlar, amfibiyalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.8. Qushlar va sutemizuvchilar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.9. Amaliy mashg'ulot: O'simlik va hayvonot dunyosi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB. TIRIKLIKNING MOLEKULA VA HUJAYRA DARAJASI -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">II</div>
+                <h2 class="chapter-title">II BOB. TIRIKLIKNING MOLEKULA VA HUJAYRA DARAJASI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.1. Hujayra – tirik organizmlarning tuzilish birligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.2. To'qimalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.3. Laboratoriya mashg'uloti: Kattalashtiruvchi asboblar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB. ORGAN VA ORGANLAR SISTEMASI -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">III</div>
+                <h2 class="chapter-title">III BOB. ORGAN VA ORGANLAR SISTEMASI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.1. Gulli o'simliklarning vegetativ organlari. Ildiz</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.2. Novda</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.3. Amaliy mashg'ulot: Vegetativ organlar metamorfozi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.4. O'simliklarning generativ organlari. Gul</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.5. Meva</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.6. Odam va hayvonlarning organlari va sistemalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV BOB. KOORDINATSIYA VA O'Z-O'ZINI BOSHQARISH -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">IV</div>
+                <h2 class="chapter-title">IV BOB. KOORDINATSIYA VA O'Z-O'ZINI BOSHQARISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.1. Tirik organizmlarning o'z-o'zini boshqarishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.2. Amaliy mashg'ulot: Reflektor yoyini modellashtirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.3. Nerv sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.4. Laboratoriya mashg'uloti: Yomg'ir chuvalchangining refleksi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. OZIQLANISH -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">V</div>
+                <h2 class="chapter-title">V BOB. OZIQLANISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.1. Organizmlarning oziqlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge project-badge">Loyiha</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.2. Loyiha ishi: Mineral o'g'itlarning ta'siri</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge lab-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.3. Laboratoriya mashg'uloti: Bargda organik moddalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.4. Hayvonlarning oziqlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.5. Odamning ovqat hazm qilish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.6. Amaliy mashg'ulot: Ovqat hazm qilish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VI BOB. NAFAS OLISH -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">VI</div>
+                <h2 class="chapter-title">VI BOB. NAFAS OLISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6.1. Nafas olishning mohiyati. O'simliklarning nafas olishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6.2. Odam va hayvonlarning nafas olishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge lab-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6.3. Laboratoriya mashg'uloti: O'simliklarning nafas olishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6.4. Amaliy mashg'ulot: Fotosintez va nafas olish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VII BOB. TIRIK ORGANIZMLARDA MODDALAR TRANSPORTI -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">VII</div>
+                <h2 class="chapter-title">VII BOB. MODDALAR TRANSPORTI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.1. O'simliklarda moddalar transporti</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge lab-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.2. Laboratoriya mashg'uloti: O'simliklarda transport</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge lab-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.3. Laboratoriya mashg'uloti: Barglarning suv bug'latishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.4. Umurtqasizlarning qon aylanish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.5. Amaliy mashg'ulot: Umurtqasizlarning qon aylanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VII BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">VII</div>
+                <h2 class="chapter-title">VII BOB DAVOMI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.6. Umurtqalilarning qon aylanish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7.7. Amaliy mashg'ulot: Umurtqalilarning qon aylanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VIII BOB. AYIRISH (EKSKRESIYA) -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">VIII</div>
+                <h2 class="chapter-title">VIII BOB. AYIRISH (EKSKRESIYA)</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">8.1. Ayirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">8.2. Odam va hayvonlarning ayirishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">8.3. Amaliy mashg'ulot: Odamning ayirish organlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IX BOB. HARAKATLANISH -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">IX</div>
+                <h2 class="chapter-title">IX BOB. HARAKATLANISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.1. Tirik organizmlarning harakatlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge project-badge">Loyiha</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.2. Loyiha ishi: O'simliklarda fototropizm, fotonastiya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.3. Umurtqasizlarning harakatlanish organlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge lab-badge">Lab</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.4. Laboratoriya mashg'uloti: Tufelka infuzoriyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.5. Umurtqalilarning tayanch-harakat organlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9.6. Amaliy mashg'ulot: Tayanch-harakat sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- X BOB. REPRODUKSIYA, O'SISH VA RIVOJLANISH -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">X</div>
+                <h2 class="chapter-title">X BOB. REPRODUKSIYA, O'SISH VA RIVOJLANISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.1. Organizmlarning ko'payishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge project-badge">Loyiha</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.2. Loyiha ishi: O'simliklarning vegetativ ko'payishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.3. O'simliklarning individual rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.4. Amaliy mashg'ulot: Urug'li o'simliklarning hayot siklini</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- X BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">X</div>
+                <h2 class="chapter-title">X BOB DAVOMI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.5. Hayvonlarning ko'payishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.6. Hayvonlarning individual rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10.7. Amaliy mashg'ulot: Hayvonlarning rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- XI BOB. TUR, POPULYATSIYA, EKOSISTEMA, BIOSFERA -->
+            <div class="chapter-card" style="animation-delay: 0.75s">
+                <div class="chapter-number">XI</div>
+                <h2 class="chapter-title">XI BOB. TUR, POPULYATSIYA, EKOSISTEMA, BIOSFERA</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11.1. Tur, populyatsiya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11.2. Amaliy mashg'ulot: Organizmlarning moslashishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11.3. Ekosistemalar. Biosfera</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <div class="practice-badge">Amaliy</div>
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11.4. Amaliy mashg'ulot: Oziq zanjiri va oziq to'ri tuzish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="7-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 7-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer

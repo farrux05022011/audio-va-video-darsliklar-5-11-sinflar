@@ -1,0 +1,149 @@
+/* Body va umumiy shrift */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f2; /* salqin sel rang fon */
+    color: #222222;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px 10px;
+    background: linear-gradient(90deg, #003366, #0055a5); /* gradient fon */
+    color: #ffffff;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.logo {
+    max-width: 150px;
+    margin-bottom: 10px;
+}
+
+.site-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.site-subtitle {
+    font-size: 1.2em;
+    font-weight: 400;
+}
+
+/* Menu */
+nav {
+    background-color: #ffffff;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin: 5px 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #003366;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: #0055a5;
+    color: #ffffff;
+    outline: none;
+}
+
+/* Banner */
+.banner {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.banner-img {
+    width: 90%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Section h2 icon */
+.audio-section h2, .usage-section h2 {
+    display: flex;
+    align-items: center;
+    color: #003366;
+    font-size: 1.8em;
+    border-bottom: 2px solid #0055a5;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+.h2-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+}
+
+/* Audio bloklar */
+.audio-section {
+    background-color: #ffe6e6; /* yumshoq sel rang fon */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* Qanday foydalaniladi */
+.usage-section {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.usage-section ol {
+    margin-left: 20px;
+}
+
+.usage-section ol li {
+    margin-bottom: 15px;
+}
+
+/* Audio oynasi */
+audio {
+    width: 100%;
+    max-width: 450px;
+    margin-top: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: #0055a5;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.95em;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -3px 8px rgba(0,0,0,0.1);
+}

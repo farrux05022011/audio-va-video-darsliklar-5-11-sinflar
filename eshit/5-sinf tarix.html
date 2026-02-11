@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>5-sinf Tarix | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="5-sinf Tarix darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        /* Ogohlantirish yorlig'i */
+        .copyright-notice {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Header */
+        .class-header {
+            background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        /* Asosiy kontent */
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        /* Bob kartalari */
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #dc2626;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #991b1b;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc2626;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        /* Mavzular ro'yxati */
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fef2f2;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #dc2626;
+        }
+        
+        .topic-link:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            transform: translateX(5px);
+            border-left-color: #991b1b;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #ef4444;
+            font-size: 1.2rem;
+        }
+        
+        /* Kontrollar */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #dc2626, #b91c1c);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        /* Animatsiyalar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="5-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>5-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">5-sinf Tarix</h1>
+                <p class="class-subtitle">13 ta bob, 52 ta mavzu - Video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- I bob -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">I</div>
+                <h2 class="chapter-title">Tarix o'tmish guvohi va bugungi kun uchun ibrat maktabi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=BHztZzRpQgw&list=PLAcznyQz_HQ2OZvj55os9IDTTQ5tFKGhM" class="topic-link">
+                            <span class="topic-name">1-§. Tarixiy fan nimani o'rganadi?</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=scswmkfknd0" class="topic-link">
+                            <span class="topic-name">2-§. Amaliy dars: siz viloyatingiz, shahringiz, tumaningiz, qishlog'ingiz va mahallangizning tarixini bilasizmi?</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=-K0_t1siQAc" class="topic-link">
+                            <span class="topic-name">3-§. Kalendarlar tarixidan</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=UtGa7Bi5wXg" class="topic-link">
+                            <span class="topic-name">4-§. Xronologiya haqida</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=P4jiWWyR4Ak" class="topic-link">
+                            <span class="topic-name">5-§. Tarixda yil hisobi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=eDAyP6BF2dw&list=PLAcznyQz_HQ2OZvj55os9IDTTQ5tFKGhM&index=8" class="topic-link">
+                            <span class="topic-name">6-§. Tarixini o'rganishda arxeologiyaning o'rni</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=GzM0R-XWZOg" class="topic-link">
+                            <span class="topic-name">7-§. Dunyo xaritasi tarixi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II bob -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">II</div>
+                <h2 class="chapter-title">Eng qadimgi davrlarda dunyo xalqlari</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=g20k9B14hDM" class="topic-link">
+                            <span class="topic-name">8-§. Qadimgi odamlar va ularning manzilgohlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III bob -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">III</div>
+                <h2 class="chapter-title">Kishilik madaniyatining shakllanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=v06fBw23RJI" class="topic-link">
+                            <span class="topic-name">9-§. San'atning paydo bo'lishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=0AscSOZa6kY" class="topic-link">
+                            <span class="topic-name">10-§. Yozuv — insoniyatning buyuk kashfiyoti</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=3hVKOFWfE8g" class="topic-link">
+                            <span class="topic-name">11-§. "Avesto" — ajdodlarimiz yaratgan ilk yozma tarixiy manba</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#https://www.youtube.com/watch?v=nCqpHAROay0" class="topic-link">
+                            <span class="topic-name">12-§. Muzeylar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=6x6CTIG06os&list=PL_-vsHhE63zyxNpzRELul-1KnaEgtm5dU" class="topic-link">
+                            <span class="topic-name">13-§. Afsona va rivoyatlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV bob -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">IV</div>
+                <h2 class="chapter-title">Qadimgi shaharlar va davlatlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=19ndUA8rLJE" class="topic-link">
+                            <span class="topic-name">14-§. Qadimgi shaharlarning paydo bo'lishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=ZeOJWtJHV04" class="topic-link">
+                            <span class="topic-name">15-§. Dunyoning qadimgi davlatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=RP90vpYWYIc" class="topic-link">
+                            <span class="topic-name">16-§. Qadimgi dunyoning yetti mo'jizasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V bob -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">V</div>
+                <h2 class="chapter-title">Savdo va aloqa</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=7pCRPZF3DqE" class="topic-link">
+                            <span class="topic-name">17-§. Tangalar — tarix guvohi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=v_GysQjXzX4" class="topic-link">
+                            <span class="topic-name">18-§. Savdo yo'llari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=AzNMYO949rI" class="topic-link">
+                            <span class="topic-name">19-§. Yangi dengiz savdo yo'llarining ochilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=xlWj_EfyC2s" class="topic-link">
+                            <span class="topic-name">20-§. Ishlab chiqarish texnikasining paydo bo'lishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=htTFp1RJem0" class="topic-link">
+                    <span class="topic-name">21-§. Transport vositalarining ixtiro etilishi</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=5a7Vw3nRnEI" class="topic-link">
+                    <span class="topic-name">22-§. Aloqa vositalarining ixtiro etilishi</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- VI bob -->
+    <div class="chapter-card" style="animation-delay: 0.6s">
+        <div class="chapter-number">VI</div>
+        <h2 class="chapter-title">Jahon ilm-fanining javohirlari</h2>
+        <ul class="topic-list">
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=QRaap8jjaCg" class="topic-link">
+                    <span class="topic-name">23-§. Yurtimizda ilm-fan taraqqiyoti</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=-wREF7Ze2OY" class="topic-link">
+                    <span class="topic-name">24-§. Mirzo Ulug'bek va uning akademiyasi</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=k5AOIJOHjCo&list=PLWUDuIe6DjhzSS6TCzWUWuLfPl9P7f4mr" class="topic-link">
+                    <span class="topic-name">25-§. Adabiyot va san'at ravnaqi</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=m78YoPuCAm0" class="topic-link">
+                                     <span class="topic-name">26-§. Yevropada ilm-fan kashfiyotlari</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+            <li class="topic-item">
+                <a href="https://www.youtube.com/watch?v=I-HVKVKb9OM" class="topic-link">
+                    <span class="topic-name">27-§. Turkiston ma’rifatparvarlari</span>
+                    <i class="fas fa-play-circle video-icon"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- VII bob -->
+    <div class="chapter-card" style="animation-delay: 0.7s">
+        <div class="chapter-number">VII</div>
+        <h2 class="chapter-title">Ozodlik uchun kurashgan qahramonlar</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=Ba-G_rKt-Gk" class="topic-link"><span class="topic-name">28-§. To‘maris va Shiroq jasorati</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=ZMmfploIufc" class="topic-link"><span class="topic-name">29-§. Spitamenning qahramonligi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=dYTizmsAtJw" class="topic-link"><span class="topic-name">30-§. Arablarga qarshi xalq ozodlik kurashi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=sQhlKaS7osU" class="topic-link"><span class="topic-name">31-§. Jaloliddin Manguberdi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=wMLWcEJkKuE" class="topic-link"><span class="topic-name">32-§. Sohibqiron Amir Temur</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=DpQpfAAHp9I" class="topic-link"><span class="topic-name">33-§. Qaramlikka tushish</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=QdHO2EUmLi8" class="topic-link"><span class="topic-name">34-§. O‘zbek xalqining otashqalb farzandi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- VIII bob -->
+    <div class="chapter-card" style="animation-delay: 0.8s">
+        <div class="chapter-number">VIII</div>
+        <h2 class="chapter-title">O‘zbekistonning qadimgi shaharlari va yodgorliklari</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=CZEQbOBnYHw" class="topic-link"><span class="topic-name">35-§. O‘zbekistonning tarixiy shaharlari</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=672Ufdb9-fs" class="topic-link"><span class="topic-name">36-§. Toshkent — 2200 yoshda</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=3hDplkoOCt0" class="topic-link"><span class="topic-name">37-§. Tarixiy-me’moriy yodgorliklar</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=wyNovFIhIeo" class="topic-link"><span class="topic-name">38-§. Jahonning mumtoz tarixiy yodgorliklari</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- IX bob -->
+    <div class="chapter-card" style="animation-delay: 0.9s">
+        <div class="chapter-number">IX</div>
+        <h2 class="chapter-title">Insoniyat tarixidagi jahon urushlari</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=Dn7cyp5eMkg" class="topic-link"><span class="topic-name">39-§. Birinchi jahon urushi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=0eZX8QkmkGw" class="topic-link"><span class="topic-name">40-§. Ikkinchi jahon urushi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=-KhlP5yn-RQ" class="topic-link"><span class="topic-name">41-§. O‘zbekistonning buyuk g‘alabaga qo‘shgan hissasi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=YtlR4POC_jk" class="topic-link"><span class="topic-name">42-§. Bir yodgorlik tarixi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- X bob -->
+    <div class="chapter-card">
+        <div class="chapter-number">X</div>
+        <h2 class="chapter-title">Jahonda tinchlik va hamkorlik</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=PgUOOBXH3NA" class="topic-link"><span class="topic-name">43-§. Birlashgan Millatlar Tashkiloti</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=oUv-pzrqFmE" class="topic-link"><span class="topic-name">44-§. BMT va dunyo bolalari</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- XI bob -->
+    <div class="chapter-card">
+        <div class="chapter-number">XI</div>
+        <h2 class="chapter-title">O‘zbekiston mustaqil taraqqiyot yo‘lida</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=ytaE2SKbLAA" class="topic-link"><span class="topic-name">45-§. Davlat mustaqilligining qo‘lga kiritilishi</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=cNSRANtiRhs" class="topic-link"><span class="topic-name">46-§. Iqtisodiyotdagi yutuqlar</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=Pq8PkbLD-Ic" class="topic-link"><span class="topic-name">47-§. Ma’naviy-ma’rifiy yuksalish</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=5wIYF-rnm8M" class="topic-link"><span class="topic-name">48-§. O‘zbekiston va jahon</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+
+    <!-- XII–XIII bob -->
+    <div class="chapter-card">
+        <div class="chapter-number">XII–XIII</div>
+        <h2 class="chapter-title">Yangi O‘zbekiston</h2>
+        <ul class="topic-list">
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=U9H9yHAeWeE" class="topic-link"><span class="topic-name">49-§. Dunyo xavfsizligiga tahdid</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=WrGqExVUiHo" class="topic-link"><span class="topic-name">50-§. Milliy tiklanishdan — milliy yuksalish sari</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=71_TRNxNg-w&list=PLBgfOySHLFJrCSnqwXgGS4F1gsnDPXCH1" class="topic-link"><span class="topic-name">51-§. Ta’lim-tarbiya — bosh maqsad</span><i class="fas fa-play-circle video-icon"></i></a></li>
+            <li class="topic-item"><a href="https://www.youtube.com/watch?v=QRaap8jjaCg" class="topic-link"><span class="topic-name">52-§. XXI asr — ilm-fan va taraqqiyot asri</span><i class="fas fa-play-circle video-icon"></i></a></li>
+        </ul>
+    </div>
+    <script>
+  // Sahifadagi barcha linklarni yangi oynada ochish
+  document.querySelectorAll('a').forEach(link => {
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
+  });
+</script>
+
+    

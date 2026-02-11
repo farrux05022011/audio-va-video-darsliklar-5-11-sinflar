@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>7-sinf Geografiya | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="7-sinf Geografiya darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Geografiya uchun yashil ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #059669, #047857 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #059669;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #047857;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #059669;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #ecfdf5;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #059669;
+        }
+        
+        .topic-link:hover {
+            background: #d1fae5;
+            color: #059669;
+            transform: translateX(5px);
+            border-left-color: #047857;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #059669;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .section-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        
+        .intro-badge { background: #10b981; }
+        .maps-badge { background: #0ea5e9; }
+        .earth-badge { background: #8b5cf6; }
+        .ocean-badge { background: #06b6d4; }
+        .continent-badge { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="7-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>7-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">7-sinf Geografiya</h1>
+                <p class="class-subtitle">5 ta bob, 43+ mavzu - Video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- I BOB. KIRISH -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">I</div>
+                <div class="section-badge intro-badge">Kirish</div>
+                <h2 class="chapter-title">I BOB. KIRISH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.1. Geografiya fani haqida tushuncha</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.2. Geografik kashfiyotlar va hozirgi zamon geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB. GEOGRAFIK XARITALAR -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">II</div>
+                <div class="section-badge maps-badge">Xaritalar</div>
+                <h2 class="chapter-title">II BOB. GEOGRAFIK XARITALAR</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.1. Geografik xaritalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.2. Geografik koordinatalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.3. Masshtab</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.4. Amaliy mashg'ulot</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB. GEOGRAFIK QOBIQ -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">III</div>
+                <div class="section-badge earth-badge">Yer qobig'i</div>
+                <h2 class="chapter-title">III BOB. GEOGRAFIK QOBIQ</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.1. Geografik qobiqning chegaralari, xususiyatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.2. Geografik qobiqning rivojlanish bosqichlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.3. Litosfera va uning harakatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.4. Yerning iqlim mintaqalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.5. Landshaftlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.6. Yer yuzi aholisi va uning tabiatga ta'siri</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV BOB. DUNYO OKEANI -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">IV</div>
+                <div class="section-badge ocean-badge">Okeanlar</div>
+                <h2 class="chapter-title">IV BOB. DUNYO OKEANI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.1. Dunyo okeani va uning qismlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.2. Okean tubining geologik tuzilishi va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.3. Okean suvining xususiyatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.4. Okean boyliklari va ulardan foydalanish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.5. Umumlashtiruvchi dars</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. AFRIKA -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">V/1</div>
+                <div class="section-badge continent-badge">Afrika</div>
+                <h2 class="chapter-title">V BOB. AFRIKA MATERIGI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.1. Geografik o'rni va o'rganilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.2. Geologik tuzilishi, relyefi va foydali qazilmalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.3. Materik iqlimining xususiyatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.4. Afrika materigining ichki suvlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.5. Amaliy mashg'ulot</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. AFRIKA DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">V/2</div>
+                <div class="section-badge continent-badge">Afrika</div>
+                <h2 class="chapter-title">AFRIKA DAVOMI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.6. Materikning tabiat zonalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.7. Tabiiy geografik o'lkalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.8. Atlantika okeani</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.9. Hind okeani</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.10-11. Amaliy va umumlashtiruvchi dars</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. AVSTRALIYA -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">V/3</div>
+                <div class="section-badge continent-badge">Avstraliya</div>
+                <h2 class="chapter-title">AVSTRALIYA VA OKEANIYA</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.12. Avstraliyaning geografik o'rni va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.13. Iqlimi, ichki suvlari va tabiat zonalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.14. Materik aholisi va uning ta'siri</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.16. Tinch okean</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.17. Okeaniya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. ANTARKTIDA -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">V/4</div>
+                <div class="section-badge continent-badge">Antarktida</div>
+                <h2 class="chapter-title">ANTARKTIDA</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.19. Geografik o'rni va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.20. Iqlimi va organik dunyosi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. JANUBIY AMERIKA -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">V/5</div>
+                <div class="section-badge continent-badge">Janubiy Amerika</div>
+                <h2 class="chapter-title">JANUBIY AMERIKA</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.21. Geografik o'rni va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.22. Iqlimi va ichki suvlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.24. Tabiat zonalari va balandlik mintaqalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.25. Tabiiy geografik o'lkalari va aholisi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. SHIMOLIY AMERIKA -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">V/6</div>
+                <div class="section-badge continent-badge">Shimoliy Amerika</div>
+                <h2 class="chapter-title">SHIMOLIY AMERIKA</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.26. Geografik o'rni va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.27. Shimoliy Amerika iqlimi va ichki suvlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.28. Tabiat zonalari va balandlik mintaqalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.30. Tabiiy geografik o'lkalari va aholisi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.31. Shimoliy Muz okeani</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. YEVROSIYO -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">V/7</div>
+                <div class="section-badge continent-badge">Yevrosiyo</div>
+                <h2 class="chapter-title">YEVROSIYO</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.33. Yevrosiyoning geografik o'rni</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.34. Geologik tuzilishi va relyefi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.35-36. Yevrosiyo iqlimi va mintaqalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.37. Yevrosiyoning ichki suvlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB. YEVROSIYO DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">V/8</div>
+                <div class="section-badge continent-badge">Yevrosiyo</div>
+                <h2 class="chapter-title">YEVROSIYO DAVOMI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.39. Yevrosiyoning tabiat zonalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.40. Yevrosiyo aholisi va uning ta'siri</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.41. Tabiiy geografik o'lkalarga bo'linishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5.43. Umumlashtiruvchi dars</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="7-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 7-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 7-sinf geografiya');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        
+        // Boshqa YouTube havolalarini ham himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

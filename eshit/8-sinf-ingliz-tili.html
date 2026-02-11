@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>8-sinf Ingliz tili | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="8-sinf Ingliz tili darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Ingliz tili uchun ko'k va binafsha ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #3b82f6, #6366f1);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #3b82f6, #6366f1);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #3b82f6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #6366f1;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #3b82f6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #e0e7ff;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #3b82f6;
+        }
+        
+        .topic-link:hover {
+            background: #dbeafe;
+            color: #3b82f6;
+            transform: translateX(5px);
+            border-left-color: #6366f1;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #3b82f6, #6366f1);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        
+        .food-badge { background: #3b82f6; }
+        .tech-badge { background: #6366f1; }
+        .skills-badge { background: #10b981; }
+        .review-badge { background: #f59e0b; }
+        .health-badge { background: #ef4444; }
+        .culture-badge { background: #8b5cf6; }
+        .nature-badge { background: #059669; }
+        .media-badge { background: #ec4899; }
+        .school-badge { background: #7c3aed; }
+        .family-badge { background: #92400e; }
+        .extra-badge { background: #14b8a6; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="8-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>8-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">8-sinf Ingliz tili</h1>
+                <p class="class-subtitle">20 ta mavzu, 5 ta review, madaniyat va hayotiy ko'nikmalar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- UNIT 11: EATING OUT -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">11</div>
+                <div class="group-badge food-badge">Food</div>
+                <h2 class="chapter-title">UNIT 11: EATING OUT</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Eating out - Restoranda ovqatlanish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Restaurant vocabulary - Restoran lug'ati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Ordering food - Ovqat buyurtma qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Food and drink - Ovqat va ichimliklar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 12: THE LATEST TECHNOLOGY -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">12</div>
+                <div class="group-badge tech-badge">Technology</div>
+                <h2 class="chapter-title">UNIT 12: THE LATEST TECHNOLOGY</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">The latest technology - So'nggi texnologiyalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Gadgets and devices - Gadjetlar va qurilmalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Technology vocabulary - Texnologiya lug'ati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Future technology - Kelajak texnologiyalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS: ICT LITERACY -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">LS</div>
+                <div class="group-badge skills-badge">Life Skills</div>
+                <h2 class="chapter-title">LIFE SKILLS: ICT LITERACY</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Writing a blog - Blog yozish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Digital literacy - Raqamli savodxonlik</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Online communication - Onlayn mulogot</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 3 -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">R3</div>
+                <div class="group-badge review-badge">Review</div>
+                <h2 class="chapter-title">REVIEW 3</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Units 11-12 Review</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar practice - Grammatika mashqlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary review - Lug'atni takrorlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 13: HEALTHY BODIES -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">13</div>
+                <div class="group-badge health-badge">Health</div>
+                <h2 class="chapter-title">UNIT 13: HEALTHY BODIES</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Healthy bodies - Sog'lom tana</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Health and fitness - Sog'lik va fitnes</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Healthy lifestyle - Sog'lom turmush tarzi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Sports and exercise - Sport va mashqlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 14: GETTING AROUND TOWN -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">14</div>
+                <div class="group-badge culture-badge">City Life</div>
+                <h2 class="chapter-title">UNIT 14: GETTING AROUND TOWN</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Getting around town - Shaharda harakatlanish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Transportation - Transport</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Directions - Yo'nalishlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">City places - Shahar joylari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE: SCOTLAND -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">SC</div>
+                <div class="group-badge culture-badge">Culture</div>
+                <h2 class="chapter-title">CULTURE: SCOTLAND</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Scotland - Shotlandiya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Scottish culture - Shotland madaniyati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Traditions and customs - An'analar va urf-odatlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 15: MYSTERIES IN NATURE -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">15</div>
+                <div class="group-badge nature-badge">Nature</div>
+                <h2 class="chapter-title">UNIT 15: MYSTERIES IN NATURE</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Mysteries in nature - Tabiatdagi sirler</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Natural phenomena - Tabiiy hodisalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Weather and climate - Ob-havo va iqlim</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 16: AMAZING ANIMALS -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">16</div>
+                <div class="group-badge nature-badge">Animals</div>
+                <h2 class="chapter-title">UNIT 16: AMAZING ANIMALS</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Amazing animals - Ajib hayvonlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Animal vocabulary - Hayvonlar lug'ati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Wildlife conservation - Yovvoyi tabiatni muhofaza qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS: PROTECTING ANIMALS -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">LS</div>
+                <div class="group-badge skills-badge">Life Skills</div>
+                <h2 class="chapter-title">LIFE SKILLS: SOCIAL RESPONSIBILITY</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Protecting animals - Hayvonlarni himoya qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Environmental protection - Atrof-muhitni muhofaza qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Social responsibility - Ijtimoiy mas'uliyat</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 4 -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">R4</div>
+                <div class="group-badge review-badge">Review</div>
+                <h2 class="chapter-title">REVIEW 4</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Units 15-16 Review</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Listening practice - Tinglab tushunish mashqlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Speaking practice - Gapirish mashqlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 17: WHAT ARE YOU WATCHING? -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">17</div>
+                <div class="group-badge media-badge">Media</div>
+                <h2 class="chapter-title">UNIT 17: WHAT ARE YOU WATCHING?</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">What are you watching? - Siz nima tomosha qilyapsiz?</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">TV programs and films - TV dasturlar va filmlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Entertainment vocabulary - Ko'ngilochar lug'ati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 18: MAGAZINES AND BOOKS -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">18</div>
+                <div class="group-badge media-badge">Reading</div>
+                <h2 class="chapter-title">UNIT 18: MAGAZINES AND BOOKS</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Magazines and books - Jurnallar va kitoblar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Reading materials - O'qish materiallari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Literature - Adabiyot</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE: BRITISH TV -->
+            <div class="chapter-card" style="animation-delay: 0.75s">
+                <div class="chapter-number">TV</div>
+                <div class="group-badge culture-badge">Culture</div>
+                <h2 class="chapter-title">CULTURE: BRITISH TV AROUND THE WORLD</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">British TV around the world - Butun dunyo bo'ylab Britaniya TV</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Popular British shows - Mashhur Britaniya shoulari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">TV culture - TV madaniyati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 19: SCHOOL CAN BE FUN! -->
+            <div class="chapter-card" style="animation-delay: 0.8s">
+                <div class="chapter-number">19</div>
+                <div class="group-badge school-badge">School</div>
+                <h2 class="chapter-title">UNIT 19: SCHOOL CAN BE FUN!</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">School can be fun! - Maktab qiziqarli bo'lishi mumkin!</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">School activities - Maktab faoliyatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Subjects and classes - Fanlar va darslar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 20: FAMILIES -->
+            <div class="chapter-card" style="animation-delay: 0.85s">
+                <div class="chapter-number">20</div>
+                <div class="group-badge family-badge">Family</div>
+                <h2 class="chapter-title">UNIT 20: FAMILIES</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Families - Oila</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Family members - Oila a'zolari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Family relationships - Oila munosabatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS: BEING A GOOD FRIEND -->
+            <div class="chapter-card" style="animation-delay: 0.9s">
+                <div class="chapter-number">LS</div>
+                <div class="group-badge skills-badge">Emotional Skills</div>
+                <h2 class="chapter-title">LIFE SKILLS: EMOTIONAL SKILLS</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Being a good friend - Yaxshi do'st bo'lish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Emotional intelligence - Emotional intellekt</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Friendship skills - Do'stlik ko'nikmalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 5 -->
+            <div class="chapter-card" style="animation-delay: 0.95s">
+                <div class="chapter-number">R5</div>
+                <div class="group-badge review-badge">Review</div>
+                <h2 class="chapter-title">REVIEW 5</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Units 19-20 Review</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Final grammar review - Yakuniy grammatika takrori</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Final vocabulary test - Yakuniy lug'at testi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- EXTRA ACTIVITIES -->
+            <div class="chapter-card" style="animation-delay: 1s">
+                <div class="chapter-number">+</div>
+                <div class="group-badge extra-badge">Extra</div>
+                <h2 class="chapter-title">EXTRA ACTIVITIES</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Extra activities - Qo'shimcha mashqlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary list - Lug'atlar ro'yxati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar reference and practice - Grammatika ma'lumotlari va mashqlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">List of irregular verbs - Noto'g'ri fe'llar ro'yxati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="8-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 8-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 8-sinf ingliz tili');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        
+        // Boshqa YouTube havolalarini ham himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

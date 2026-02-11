@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>7-sinf Fanlari | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="7-sinf uchun barcha fanlar ro'yxati">
+    <link rel="stylesheet" href="7-sinf.css">
+    <link rel="stylesheet" href="css/class-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+    <header class="class-header">
+        <div class="header-container">
+            <a href="darsliklar.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>Orqaga</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">7-sinf Fanlari</h1>
+                <p class="class-subtitle">O'rta sinf - Barcha majburiy fanlar</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-container">
+            <div class="subjects-intro">
+                <h2 class="intro-title">Majburiy Fanlar</h2>
+                <p class="intro-subtitle">7-sinf uchun barcha majburiy fanlar ro'yxati</p>
+            </div>
+
+            <div class="subjects-grid">
+                <!-- Ona tili va adabiyot -->
+                <a href="7-sinf-ona-tili.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Ona tili va adabiyot</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Matematika -->
+                <a href="7-sinf-matematika.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Matematika</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Ingliz tili -->
+                <a href="7-sinf-ingliz-tili.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Ingliz tili</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Tarix -->
+                <a href="7-sinf-tarix.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Tarix</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Geografiya -->
+                <a href="7-sinf-geografiya.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Geografiya</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Biologiya -->
+                <a href="7-sinf-biologiya.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Biologiya</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Fizika -->
+                <a href="7-sinf-fizika.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Fizika</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+
+                <!-- Kimyo -->
+                <a href="7-sinf-kimyo.html" class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="subject-details">
+                        <h3 class="subject-name">Kimyo</h3>
+                    </div>
+                    <div class="subject-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi | 7-sinf fanlari</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.subject-card');
+            cards.forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, i * 100);
+            });
+        });
+    </script>
+</body>
+</html>

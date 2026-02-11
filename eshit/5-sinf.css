@@ -1,0 +1,181 @@
+/* ========== ASOSIY SOZLAMALAR ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.header-container, .content-container, .footer-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.class-header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    padding: 30px 0;
+    border-radius: 0 0 25px 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(79, 70, 229, 0.3);
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-3px);
+}
+
+.class-info {
+    text-align: center;
+    color: white;
+}
+
+.class-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.class-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ========== FAN KARTALARI ========== */
+.main-content {
+    padding: 20px;
+}
+
+.content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.subject-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.subject-icon {
+    width: 50px;
+    height: 50px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #4f46e5;
+    transition: all 0.3s;
+}
+
+.subject-details {
+    flex: 1;
+}
+
+.subject-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.subject-status {
+    color: #10b981;
+    font-size: 1.5rem;
+}
+
+/* Hover effektlari */
+.subject-card:hover {
+    transform: translateY(-3px);
+    border-color: #4f46e5;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+}
+
+.subject-card:hover .subject-icon {
+    background: #4f46e5;
+    color: white;
+}
+
+/* ========== FOOTER ========== */
+.class-footer {
+    background: #1e293b;
+    color: white;
+    padding: 20px 0;
+    border-radius: 25px 25px 0 0;
+    margin-top: 40px;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .class-title {
+        font-size: 2rem;
+    }
+    
+    .subject-card {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .subject-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .subject-name {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .class-title {
+        font-size: 1.8rem;
+    }
+    
+    .subject-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}

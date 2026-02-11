@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>5-sinf Fanlari | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="5-sinf uchun barcha fanlar ro'yxati">
+    <link rel="stylesheet" href="5-sinf.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Audio player custom styles */
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        audio::-webkit-media-controls-panel {
+            background-color: #f1f5f9;
+        }
+        
+        audio::-webkit-media-controls-play-button,
+        audio::-webkit-media-controls-mute-button {
+            background-color: #4f46e5;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="darsliklar.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>Orqaga</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">5-sinf Fanlari</h1>
+                <p class="class-subtitle">Tanlagan fanni bosing va darsliklarni ko'ring</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content - Fanlar Ro'yxati -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Ona tili -->
+            <a href="5-sinf ona tili.html" class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="subject-details">
+                    <h3 class="subject-name">Ona tili</h3>
+                </div>
+                <div class="subject-status">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </a>
+
+            <!-- Matematika -->
+            <a href="5-sinf matematika.html" class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="subject-details">
+                    <h3 class="subject-name">Matematika</h3>
+                </div>
+                <div class="subject-status">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </a>
+
+            <!-- Tabiiy fanlar -->
+            <a href="5-sinf tabiiy fanlar.html" class="subject-card" id="tabiiy-fanlar-link">
+                <div class="subject-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="subject-details">
+                    <h3 class="subject-name">Tabiiy fanlar</h3>
+                </div>
+                <div class="subject-status">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </a>
+
+            <!-- Tarix -->
+            <a href="5-sinf tarix.html" class="subject-card">
+                <div class="subject-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="subject-details">
+                    <h3 class="subject-name">Tarix</h3>
+                </div>
+                <div class="subject-status">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi | 5-sinf fanlari</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript directly in HTML -->
+    <script>
+        // Sahifa yuklanganda
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('5-sinf sahifasi yuklandi');
+            
+            // Fan kartalarini tanlab olish
+            const fanKartalari = document.querySelectorAll('.subject-card');
+            
+            // Har bir fan kartasiga animatsiya qo'shamiz
+            fanKartalari.forEach(function(karta, index) {
+                // 1. Kechiktirilgan ko'rinish animatsiyasi - BU ASOSIY
+                setTimeout(() => {
+                    karta.style.opacity = '1';
+                    karta.style.transform = 'translateY(0)';
+                }, 100 * (index + 1));
+                
+                // 2. Sichqoncha ustiga kelganda effekt
+                karta.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 10px 25px rgba(79, 70, 229, 0.2)';
+                });
+                
+                karta.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '';
+                });
+                
+                // 3. Klaviatura bilan ishlash (Enter yoki Space)
+                karta.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+            
+            // Orqaga tugmasi uchun animatsiya
+            const orqagaTugmasi = document.querySelector('.back-button');
+            if (orqagaTugmasi) {
+                orqagaTugmasi.addEventListener('click', function() {
+                    // Yuklash animatsiyasi
+                    this.style.opacity = '0.6';
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                    }, 300);
+                });
+            }
+            
+            // Sahifaga kirganda yumshoq chiqish effekti
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.3s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Accessibility: Fokusda bo'lganda border qo'shish
+            const allLinks = document.querySelectorAll('a, button');
+            allLinks.forEach(link => {
+                link.addEventListener('focus', function() {
+                    this.style.outline = '3px solid #4f46e5';
+                    this.style.outlineOffset = '3px';
+                });
+                
+                link.addEventListener('blur', function() {
+                    this.style.outline = 'none';
+                });
+            });
+            
+            // ✅ MUHIM QISM: Tabiiy fanlar linkini tekshirish
+            const tabiiyLink = document.getElementById('tabiiy-fanlar-link');
+            if (tabiiyLink) {
+                // Link mavjudligini tekshirish
+                checkFileExists(tabiiyLink.href, function(exists) {
+                    if (!exists) {
+                        console.warn('5-sinf-tabiiy-fanlar.html fayli topilmadi!');
+                        // O'rniga alert ko'rsatish
+                        tabiiyLink.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            alert('Tabiiy fanlar darsliklari hozircha tayyor emas. Tez orada qo\'shiladi!');
+                        });
+                    }
+                });
+            }
+            
+            // ✅ Fayl mavjudligini tekshirish funksiyasi
+            function checkFileExists(url, callback) {
+                const xhr = new XMLHttpRequest();
+                xhr.open('HEAD', url, true);
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        callback(xhr.status !== 404);
+                    }
+                };
+                xhr.send();
+            }
+        });
+    </script>
+    
+</body>
+</html>

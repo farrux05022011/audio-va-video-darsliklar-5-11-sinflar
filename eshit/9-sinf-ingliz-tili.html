@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>9-sinf Ingliz tili | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="9-sinf Ingliz tili darsliklari - English Plus darslik bo'yicha">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Ingliz tili uchun ko'k-qizil ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #fef2f2 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #dc2626;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #ef4444;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc2626;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fef2f2;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #dc2626;
+        }
+        
+        .topic-link:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            transform: translateX(5px);
+            border-left-color: #ef4444;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #dc2626;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Badge ranglari ingliz tili uchun */
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        
+        .unit-badge { background: #dc2626; }
+        .culture-badge { background: #059669; }
+        .life-skills-badge { background: #3b82f6; }
+        .review-badge { background: #8b5cf6; }
+        .extra-badge { background: #d97706; }
+        .grammar-badge { background: #7c3aed; }
+        .vocabulary-badge { background: #10b981; }
+        
+        /* Sahifalar soni ko'rsatkichlari */
+        .page-number {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-style: italic;
+            margin-left: 5px;
+        }
+        
+        /* Ingliz tilidagi mavzular uchun maxsus stillar */
+        .english-title {
+            font-style: italic;
+            color: #374151;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            color: #dc2626;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="9-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>9-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">9-sinf Ingliz tili</h1>
+                <p class="class-subtitle">20 ta Unit, 5 ta Review, 6 ta Culture - English Plus darslik</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- INTRODUCTION -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">1</div>
+                <div class="group-badge unit-badge">Unit 1</div>
+                <h2 class="chapter-title">It's a challenge! <span class="english-title">(Bu qiyinchilik!)</span><span class="page-number">10</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 1 - It's a challenge!</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Present simple, Present continuous</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Daily routines, Challenges</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 2 -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">2</div>
+                <div class="group-badge unit-badge">Unit 2</div>
+                <h2 class="chapter-title">Our changing planet <span class="english-title">(O'zgarayotgan sayyoramiz)</span><span class="page-number">14</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 2 - Our changing planet</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Past simple</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Environment, Nature</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE 1 -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">C1</div>
+                <div class="group-badge culture-badge">Madaniyat</div>
+                <h2 class="chapter-title">National parks <span class="english-title">(Milliy bog'lar)</span><span class="page-number">18</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Culture: National parks around the world</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Reading: About Yellowstone and other parks</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 3 -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">3</div>
+                <div class="group-badge unit-badge">Unit 3</div>
+                <h2 class="chapter-title">On holiday <span class="english-title">(Dam olayotganda)</span><span class="page-number">20</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 3 - On holiday</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Present perfect</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Travel, Holidays</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 4 -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">4</div>
+                <div class="group-badge unit-badge">Unit 4</div>
+                <h2 class="chapter-title">My place <span class="english-title">(Mening joyim)</span><span class="page-number">24</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 4 - My place</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Comparatives, Superlatives</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Houses, Rooms, Furniture</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS 1 -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">LS1</div>
+                <div class="group-badge life-skills-badge">Hayotiy ko'nikma</div>
+                <h2 class="chapter-title">Critical thinking: Accepting other people's opinions <span class="english-title">(Boshqalarning fikrlarini qabul qilish)</span><span class="page-number">28</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Life Skills: Critical thinking development</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">How to accept different opinions</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 1 -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">R1</div>
+                <div class="group-badge review-badge">Takrorlash</div>
+                <h2 class="chapter-title">REVIEW 1 <span class="english-title">(Takrorlash 1)</span><span class="page-number">30</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Review Units 1-4: All grammar and vocabulary</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice exercises and tests</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 5 -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">5</div>
+                <div class="group-badge unit-badge">Unit 5</div>
+                <h2 class="chapter-title">School <span class="english-title">(Maktab)</span><span class="page-number">32</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 5 - School life</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Future forms (will, going to)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: School subjects, Activities</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 6 -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">6</div>
+                <div class="group-badge unit-badge">Unit 6</div>
+                <h2 class="chapter-title">Favourite things <span class="english-title">(Sevimli narsalar)</span><span class="page-number">36</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 6 - Favourite things</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Quantifiers (some, any, much, many)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Hobbies, Collections</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE 2 -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">C2</div>
+                <div class="group-badge culture-badge">Madaniyat</div>
+                <h2 class="chapter-title">Secondary school in the UK <span class="english-title">(Buyuk Britaniyada o'rta maktab)</span><span class="page-number">40</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Culture: Education system in the UK</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">School life in British secondary schools</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 7 -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">7</div>
+                <div class="group-badge unit-badge">Unit 7</div>
+                <h2 class="chapter-title">Adventure holidays <span class="english-title">(Sarguzashtli dam olish)</span><span class="page-number">42</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 7 - Adventure holidays</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Modal verbs (can, could, should)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Adventure activities, Extreme sports</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 8 -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">8</div>
+                <div class="group-badge unit-badge">Unit 8</div>
+                <h2 class="chapter-title">Life in the future <span class="english-title">(Kelajakdagi hayot)</span><span class="page-number">46</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 8 - Life in the future</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: First conditional</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Technology, Future predictions</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS 2 -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">LS2</div>
+                <div class="group-badge life-skills-badge">Hayotiy ko'nikma</div>
+                <h2 class="chapter-title">Communication: Having a good conversation <span class="english-title">(Yaxshi suhbat qilish)</span><span class="page-number">50</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Life Skills: Communication skills</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Tips for good conversations in English</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 2 -->
+            <div class="chapter-card" style="animation-delay: 0.75s">
+                <div class="chapter-number">R2</div>
+                <div class="group-badge review-badge">Takrorlash</div>
+                <h2 class="chapter-title">REVIEW 2 <span class="english-title">(Takrorlash 2)</span><span class="page-number">52</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Review Units 5-8: All grammar and vocabulary</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice exercises and tests</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 9 -->
+            <div class="chapter-card" style="animation-delay: 0.8s">
+                <div class="chapter-number">9</div>
+                <div class="group-badge unit-badge">Unit 9</div>
+                <h2 class="chapter-title">Sports, games and activities <span class="english-title">(Sport, o'yinlar va faoliyatlar)</span><span class="page-number">54</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 9 - Sports and activities</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Present perfect continuous</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Sports, Games, Team activities</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 10 -->
+            <div class="chapter-card" style="animation-delay: 0.85s">
+                <div class="chapter-number">10</div>
+                <div class="group-badge unit-badge">Unit 10</div>
+                <h2 class="chapter-title">Useful websites <span class="english-title">(Foydali veb-saytlar)</span><span class="page-number">58</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 10 - Useful websites</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Second conditional</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Internet, Websites, Online safety</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE 3 -->
+            <div class="chapter-card" style="animation-delay: 0.9s">
+                <div class="chapter-number">C3</div>
+                <div class="group-badge culture-badge">Madaniyat</div>
+                <h2 class="chapter-title">The beautiful game <span class="english-title">(Chiroyli o'yin - futbol)</span><span class="page-number">62</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Culture: Football around the world</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">History of football and famous clubs</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 11 -->
+            <div class="chapter-card" style="animation-delay: 0.95s">
+                <div class="chapter-number">11</div>
+                <div class="group-badge unit-badge">Unit 11</div>
+                <h2 class="chapter-title">City living <span class="english-title">(Shaharda yashash)</span><span class="page-number">64</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 11 - City living</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Passive voice</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: City life, Urban problems</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 12 -->
+            <div class="chapter-card" style="animation-delay: 1s">
+                <div class="chapter-number">12</div>
+                <div class="group-badge unit-badge">Unit 12</div>
+                <h2 class="chapter-title">Films <span class="english-title">(Filmlar)</span><span class="page-number">68</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 12 - Films and cinema</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Reported speech</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Films, Cinema, Genres</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS 3 -->
+            <div class="chapter-card" style="animation-delay: 1.05s">
+                <div class="chapter-number">LS3</div>
+                <div class="group-badge life-skills-badge">Hayotiy ko'nikma</div>
+                <h2 class="chapter-title">Creativity and innovation: Brainstorming <span class="english-title">(Breyinstorming)</span><span class="page-number">72</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Life Skills: Creativity development</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Brainstorming techniques in English</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 3 -->
+            <div class="chapter-card" style="animation-delay: 1.1s">
+                <div class="chapter-number">R3</div>
+                <div class="group-badge review-badge">Takrorlash</div>
+                <h2 class="chapter-title">REVIEW 3 <span class="english-title">(Takrorlash 3)</span><span class="page-number">74</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Review Units 9-12: All grammar and vocabulary</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice exercises and tests</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 13 -->
+            <div class="chapter-card" style="animation-delay: 1.15s">
+                <div class="chapter-number">13</div>
+                <div class="group-badge unit-badge">Unit 13</div>
+                <h2 class="chapter-title">Life experiences <span class="english-title">(Hayotiy tajribalar)</span><span class="page-number">76</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 13 - Life experiences</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Present perfect vs Past simple</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Experiences, Achievements</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 14 -->
+            <div class="chapter-card" style="animation-delay: 1.2s">
+                <div class="chapter-number">14</div>
+                <div class="group-badge unit-badge">Unit 14</div>
+                <h2 class="chapter-title">Spending money <span class="english-title">(Pul sarflash)</span><span class="page-number">80</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 14 - Spending money</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Relative clauses</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Money, Shopping, Budgeting</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE 4 -->
+            <div class="chapter-card" style="animation-delay: 1.25s">
+                <div class="chapter-number">C4</div>
+                <div class="group-badge culture-badge">Madaniyat</div>
+                <h2 class="chapter-title">Shopping and money <span class="english-title">(Xarid qilish va pul)</span><span class="page-number">84</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Culture: Shopping habits around the world</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Money and shopping in different cultures</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 15 -->
+            <div class="chapter-card" style="animation-delay: 1.3s">
+                <div class="chapter-number">15</div>
+                <div class="group-badge unit-badge">Unit 15</div>
+                <h2 class="chapter-title">Free time <span class="english-title">(Erkin vaqt)</span><span class="page-number">86</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 15 - Free time activities</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: -ing forms and infinitives</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Leisure activities, Hobbies</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 16 -->
+            <div class="chapter-card" style="animation-delay: 1.35s">
+                <div class="chapter-number">16</div>
+                <div class="group-badge unit-badge">Unit 16</div>
+                <h2 class="chapter-title">Languages of the world <span class="english-title">(Dunyo tillari)</span><span class="page-number">90</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 16 - Languages of the world</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Question tags</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Languages, Communication</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS 4 -->
+            <div class="chapter-card" style="animation-delay: 1.4s">
+                <div class="chapter-number">LS4</div>
+                <div class="group-badge life-skills-badge">Hayotiy ko'nikma</div>
+                <h2 class="chapter-title">Learning to learn: Effective learning <span class="english-title">(Samarali o'rganish)</span><span class="page-number">94</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Life Skills: Learning strategies</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Effective methods for learning English</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 4 -->
+            <div class="chapter-card" style="animation-delay: 1.45s">
+                <div class="chapter-number">R4</div>
+                <div class="group-badge review-badge">Takrorlash</div>
+                <h2 class="chapter-title">REVIEW 4 <span class="english-title">(Takrorlash 4)</span><span class="page-number">96</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Review Units 13-16: All grammar and vocabulary</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice exercises and tests</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 17 -->
+            <div class="chapter-card" style="animation-delay: 1.5s">
+                <div class="chapter-number">17</div>
+                <div class="group-badge unit-badge">Unit 17</div>
+                <h2 class="chapter-title">Staying healthy <span class="english-title">(Sog'lom qolish)</span><span class="page-number">98</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 17 - Staying healthy</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Third conditional</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Health, Fitness, Nutrition</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 18 -->
+            <div class="chapter-card" style="animation-delay: 1.55s">
+                <div class="chapter-number">18</div>
+                <div class="group-badge unit-badge">Unit 18</div>
+                <h2 class="chapter-title">From cover to cover <span class="english-title">(Bosishdan bosishgacha - kitoblar)</span><span class="page-number">102</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 18 - Books and reading</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Mixed conditionals</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Books, Reading, Literature</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CULTURE 5 -->
+            <div class="chapter-card" style="animation-delay: 1.6s">
+                <div class="chapter-number">C5</div>
+                <div class="group-badge culture-badge">Madaniyat</div>
+                <h2 class="chapter-title">English literature <span class="english-title">(Ingliz adabiyoti)</span><span class="page-number">106</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Culture: English literature classics</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Famous English writers and their works</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 19 -->
+            <div class="chapter-card" style="animation-delay: 1.65s">
+                <div class="chapter-number">19</div>
+                <div class="group-badge unit-badge">Unit 19</div>
+                <h2 class="chapter-title">Different ingredients <span class="english-title">(Turli xil ingredientlar)</span><span class="page-number">108</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 19 - Food and cooking</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Phrasal verbs</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Food, Cooking, Recipes</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- UNIT 20 -->
+            <div class="chapter-card" style="animation-delay: 1.7s">
+                <div class="chapter-number">20</div>
+                <div class="group-badge unit-badge">Unit 20</div>
+                <h2 class="chapter-title">Life changes <span class="english-title">(Hayotdagi o'zgarishlar)</span><span class="page-number">112</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Unit 20 - Life changes</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar: Future perfect, Future continuous</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Vocabulary: Changes, Transitions, Milestones</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- LIFE SKILLS 5 -->
+            <div class="chapter-card" style="animation-delay: 1.75s">
+                <div class="chapter-number">LS5</div>
+                <div class="group-badge life-skills-badge">Hayotiy ko'nikma</div>
+                <h2 class="chapter-title">Study skills: Taking exams <span class="english-title">(Imtihon topshirish)</span><span class="page-number">116</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Life Skills: Exam preparation</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Tips for taking English exams</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- REVIEW 5 -->
+            <div class="chapter-card" style="animation-delay: 1.8s">
+                <div class="chapter-number">R5</div>
+                <div class="group-badge review-badge">Takrorlash</div>
+                <h2 class="chapter-title">REVIEW 5 <span class="english-title">(Takrorlash 5)</span><span class="page-number">118</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Review Units 17-20: All grammar and vocabulary</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice exercises and tests</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- EXTRA ACTIVITIES -->
+            <div class="chapter-card" style="animation-delay: 1.85s">
+                <div class="chapter-number">E</div>
+                <div class="group-badge extra-badge">Qo'shimcha</div>
+                <h2 class="chapter-title">Extra activities <span class="english-title">(Qo'shimcha mashqlar)</span><span class="page-number">120</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Additional exercises and activities</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Games and interactive exercises</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VOCABULARY LIST -->
+            <div class="chapter-card" style="animation-delay: 1.9s">
+                <div class="chapter-number">V</div>
+                <div class="group-badge vocabulary-badge">So'z boyligi</div>
+                <h2 class="chapter-title">Vocabulary list <span class="english-title">(So'z boyligi ro'yxati)</span><span class="page-number">124</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">All vocabulary from the textbook</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Thematic vocabulary groups</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- GRAMMAR REFERENCE -->
+            <div class="chapter-card" style="animation-delay: 1.95s">
+                <div class="chapter-number">G</div>
+                <div class="group-badge grammar-badge">Grammatika</div>
+                <h2 class="chapter-title">Grammar reference and practice <span class="english-title">(Grammatika ma'lumotnomasi va mashqlar)</span><span class="page-number">131</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Complete grammar rules</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Grammar practice exercises</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IRREGULAR VERBS -->
+            <div class="chapter-card" style="animation-delay: 2s">
+                <div class="chapter-number">IV</div>
+                <div class="group-badge grammar-badge">Fe'llar</div>
+                <h2 class="chapter-title">Irregular verb list <span class="english-title">(Noto'g'ri fe'llar ro'yxati)</span><span class="page-number">151</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Complete irregular verbs list</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Practice with irregular verbs</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="9-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 9-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 9-sinf English Plus');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        
+        // Boshqa YouTube havolalarini ham himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+        
+        // Stagger animation delay for cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.chapter-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${0.1 + (index * 0.05)}s`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>9-sinf Geografiya | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="9-sinf Geografiya darsliklari - Jahon geografiyasi">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Geografiya uchun yashil-jigarrang ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #fffbeb 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #059669;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #10b981;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #059669;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #059669;
+        }
+        
+        .topic-link:hover {
+            background: #dcfce7;
+            color: #059669;
+            transform: translateX(5px);
+            border-left-color: #10b981;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #059669;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Badge ranglari geografiya uchun */
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        
+        .intro-badge { background: #059669; }
+        .resources-badge { background: #d97706; }
+        .population-badge { background: #3b82f6; }
+        .economy-badge { background: #8b5cf6; }
+        .europe-badge { background: #dc2626; }
+        .asia-badge { background: #059669; }
+        .other-badge { background: #7c3aed; }
+        
+        /* Sahifalar soni ko'rsatkichlari */
+        .page-number {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-style: italic;
+            margin-left: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="9-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>9-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">9-sinf Geografiya</h1>
+                <p class="class-subtitle">7 ta bob, 59 ta mavzu - Jahon geografiyasi</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- KIRISH -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">K</div>
+                <div class="group-badge intro-badge">Kirish</div>
+                <h2 class="chapter-title">KIRISH<span class="page-number">3</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Kirish - 9-sinf geografiya kursi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BO'LIM: JAHONNING UMUMIY TAVSIFI -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">I</div>
+                <div class="group-badge intro-badge">Umumiy tavsif</div>
+                <h2 class="chapter-title">I BO'LIM. JAHONNING UMUMIY TAVSIFI<span class="page-number">4</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Kirish - Jahonning umumiy geografik tavsifi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 1-BOB: JAHONNING SIYOSIY XARITASI -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">1</div>
+                <div class="group-badge intro-badge">Siyosiy xarita</div>
+                <h2 class="chapter-title">1-BOB. JAHONNING SIYOSIY XARITASI<span class="page-number">4</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1-§. Jahonning siyosiy xaritasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2-§. Jahon mamlakatlarining ijtimoiy-iqtisodiy rivojlanganligi bo'yicha tasnifi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3-§. Mamlakatlarning boshqaruv shakli va davlat tuzilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2-BOB: JAHON TABIIY RESURSLARI -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">2</div>
+                <div class="group-badge resources-badge">Tabiiy resurslar</div>
+                <h2 class="chapter-title">2-BOB. JAHON TABIIY RESURSLARI<span class="page-number">12</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4-§. Dunyoning tabiiy resurslari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5-§. Mineral resurslar geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6-§. Tugamaydigan va tiklanadigan tabiiy resurslar geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7-§. Zamonaviy ekologik muammolar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3-BOB: JAHON AHOLISI -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">3</div>
+                <div class="group-badge population-badge">Aholi</div>
+                <h2 class="chapter-title">3-BOB. JAHON AHOLISI<span class="page-number">24</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">8-§. Jahon aholisining soni, o'sishi va joylashuvi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9-§. Jahon aholisining jinsiy, yosh, irqiy tarkibi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10-§. Dunyo aholisining etnik va diniy tarkibi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11-§. Jahon mamlakatlarining urbanizatsiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">12-§. Amaliy mashg'ulot</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4-BOB: JAHON XO'JALIGI -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">4</div>
+                <div class="group-badge economy-badge">Xo'jalik</div>
+                <h2 class="chapter-title">4-BOB. JAHON XO'JALIGI<span class="page-number">40</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">13-§. Jahon xo'jaligi va xalqaro mehnat taqsimoti</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">14-§. Jahon iqtisodiyoti markazlari va xalqaro integratsiya jarayonlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">15-§. Fan-texnika inqilobi va ishlab chiqarishning rivojlanishiga innovatsion texnologiyalarning ta'siri</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">16-§. Jahon energetikasi geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">17-§. Jahon metallurgiya va kimyo sanoati geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4-BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">4</div>
+                <div class="group-badge economy-badge">Xo'jalik davomi</div>
+                <h2 class="chapter-title">JAHON XO'JALIGI (DAVOMI)<span class="page-number">53</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">18-§. Jahon mashinasozlik va yengil sanoati geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">19-§. Jahon dehqonchiligi geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">20-§. Jahon chorvachiligi va baliqchiligi geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">21-§. Jahon transporti geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">22-§. Xalqaro iqtisodiy aloqalar geografiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BO'LIM: JAHONNING REGIONAL TAVSIFI -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge intro-badge">Regional tavsif</div>
+                <h2 class="chapter-title">II BO'LIM. JAHONNING REGIONAL TAVSIFI<span class="page-number">67</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Jahonning regional geografiyasiga kirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 5-BOB: YEVROPA MAMLAKATLARI -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">5</div>
+                <div class="group-badge europe-badge">Yevropa</div>
+                <h2 class="chapter-title">5-BOB. YEVROPA MAMLAKATLARI<span class="page-number">67</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">23-§. Yevropaning geografik o'rni, chegaralari va siyosiy xaritasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">24-§. Yevropaning tabiiy sharoiti va resurslari, aholisi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">25-§. Yevropa mamlakatlarining iqtisodiyoti</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">26-§. Germaniya Federativ Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">27-§. Buyuk Britaniya va Shimoliy Irlandiya Birlashgan Qirolligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 5-BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">5</div>
+                <div class="group-badge europe-badge">Yevropa davomi</div>
+                <h2 class="chapter-title">YEVROPA MAMLAKATLARI (DAVOMI)<span class="page-number">80</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">28-§. Fransiya Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">29-§. Italiya Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">30-§. Rossiya Federatsiyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">31-§. Rossiya Federatsiyasi xo'jaligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-BOB: OSIYO MAMLAKATLARI -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">6</div>
+                <div class="group-badge asia-badge">Osiyo</div>
+                <h2 class="chapter-title">6-BOB. OSIYO MAMLAKATLARI<span class="page-number">92</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">32-§. Osiyo qit'asining geografik o'rni, chegaralari va siyosiy xaritasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">33-§. Osiyo mamlakatlari tabiiy resurslari va aholisi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">34-§. Osiyo mamlakatlarining iqtisodiy rivojlanganligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">35-§. Qozog'iston Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">36-§. Qirg'iziston Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-BOB DAVOMI (1-qism) -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">6</div>
+                <div class="group-badge asia-badge">Markaziy Osiyo</div>
+                <h2 class="chapter-title">OSIYO MAMLAKATLARI (DAVOMI)<span class="page-number">104</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">37-§. Turkmaniston Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">38-§. Tojikiston Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">39-§. Amaliy mashg'ulot (Markaziy Osiyo davlatlariga qiyosiy geografik tavsif)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">40-§. Turkiya Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">41-§. Eron, Afg'oniston, Pokiston Islom Respublikalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-BOB DAVOMI (2-qism) -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">6</div>
+                <div class="group-badge asia-badge">Sharqiy Osiyo</div>
+                <h2 class="chapter-title">OSIYO MAMLAKATLARI (DAVOMI)<span class="page-number">118</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">42-§. Xitoy Xalq Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">43-§. Xitoy iqtisodiyoti va iqtisodiy rayonlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">44-§. Koreya Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">45-§. Yaponiya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">46-§. Hindiston Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-BOB DAVOMI (3-qism) -->
+            <div class="chapter-card" style="animation-delay: 0.75s">
+                <div class="chapter-number">6</div>
+                <div class="group-badge asia-badge">Janubiy Osiyo</div>
+                <h2 class="chapter-title">OSIYO MAMLAKATLARI (DAVOMI)<span class="page-number">132</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">47-§. Fors qo'ltig'i arab davlatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">48-§. Indoneziya, Malayziya, Singapur davlatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 7-BOB: AFRIKA, AVSTRALIYA, AMERIKA -->
+            <div class="chapter-card" style="animation-delay: 0.8s">
+                <div class="chapter-number">7</div>
+                <div class="group-badge other-badge">Boshqa qit'alar</div>
+                <h2 class="chapter-title">7-BOB. AFRIKA, AVSTRALIYA VA OKEANIYA, AMERIKA MAMLAKATLARI<span class="page-number">140</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">49-§. Afrikaning geografik o'rni va siyosiy xaritasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">50-§. Afrika mamlakatlarining aholisi va xo'jaligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">51-§. Janubiy Afrika Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">52-§. Nigeriya Federativ Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">53-§. Misr Arab Respublikasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 7-BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.85s">
+                <div class="chapter-number">7</div>
+                <div class="group-badge other-badge">Amerika</div>
+                <h2 class="chapter-title">AMERIKA, AVSTRALIYA VA OKEANIYA<span class="page-number">152</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">54-§. Avstraliya Ittifoqi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">55-§. Amerikaning siyosiy xaritasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">56-§. Amerika Qo'shma Shtatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">57-§. Amerika Qo'shma Shtatlari xo'jaligi va iqtisodiy rayonlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">58-§. Kanada</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">59-§. Braziliya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="9-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 9-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 9-sinf geografiya');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        
+        // Boshqa YouTube havolalarini ham himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+        
+        // Stagger animation delay for cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.chapter-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${0.1 + (index * 0.05)}s`;
+            });
+        });
+    </script>
+</body>
+</html>

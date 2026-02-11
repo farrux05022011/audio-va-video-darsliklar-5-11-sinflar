@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>5-sinf Matematika | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="5-sinf Matematika darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (o'zgartirilgan ranglar matematika uchun) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #16a34a, #15803d 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(22, 163, 74, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #16a34a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #15803d;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #16a34a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #16a34a;
+        }
+        
+        .topic-link:hover {
+            background: #dcfce7;
+            color: #16a34a;
+            transform: translateX(5px);
+            border-left-color: #15803d;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #16a34a;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="5-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>5-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">5-sinf Matematika</h1>
+                <p class="class-subtitle">6 ta asosiy bob, 30+ mavzu - Video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- 1-bob: Natural sonlar -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">1</div>
+                <h2 class="chapter-title">Natural sonlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Milliongacha va undan yuqori sonlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=kpONdBk4rvM" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Natural sonlar va nol (1-dars)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=T5WTA0r5nvo" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Natural sonlarni sinf va xonalarga ajratish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2-bob: Sonlar ustida to'rt amal -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">2</div>
+                <h2 class="chapter-title">Sonlar ustida to'rt amal</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Sonlarni 10, 100, 1000 ga ko'paytirish va bo'lish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PL6yoSy1CoSJQ9_w4k96Dl9wxG5zls-ZB5" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Qavsli va qavsiz ifodalarda amallar tartibi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Matnli masalalar va takrorlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3-bob: Oddiy kasrlar -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">3</div>
+                <h2 class="chapter-title">Oddiy kasrlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=RmEl9_33RzI" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Ulushlar va oddiy kasrlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Aralash sonlarni qo'shish, ayirish va ko'paytirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=5oQdxrKZ1_0" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">To'g'ri va noto'g'ri kasrlar, matnli masalalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4-bob: Uchburchakning yuzi -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">4</div>
+                <h2 class="chapter-title">Uchburchakning yuzi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=gA9GqECg2vQ" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Uchburchakning asosi va balandligi, yuzini topish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=Lsxmxp6duok" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Uchburchak yuzini topishga oid masalalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=nkJcFVOCKjs" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Murakkab shakllar yuzini topish (to'rtburchak va uchburchakdan)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 5-bob: Hajm -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">5</div>
+                <h2 class="chapter-title">Hajm</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Fazoviy jismlar hajmi (kub, kuboid, parallelepiped)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PL6yoSy1CoSJQ9_w4k96Dl9wxG5zls-ZB5" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Hajmni santimetr kub va metr kubda o'lchash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Matnli masalalar va takrorlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-bob: Nisbatlar -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">6</div>
+                <h2 class="chapter-title">Nisbatlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=05OcCWyaYiM" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Nisbat tushunchasi va teng kuchli nisbatlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Ikki va uchta miqdor nisbatiga doir masalalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/playlist?list=PLgq3V5XV7XI0d0o5Rwgw5YLUKbmXTWI5L" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">Matnli masalalar va muammoli topshiriqlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

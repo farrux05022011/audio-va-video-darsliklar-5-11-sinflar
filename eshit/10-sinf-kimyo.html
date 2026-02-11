@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>10-sinf Kimyo | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="10-sinf Kimyo darsliklari - Organik kimyo">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Organik kimyo uchun yashil-binafsha ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #faf5ff 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(5, 150, 105, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #059669;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #10b981;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #059669;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #059669;
+        }
+        
+        .topic-link:hover {
+            background: #dcfce7;
+            color: #059669;
+            transform: translateX(5px);
+            border-left-color: #10b981;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #059669;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Badge ranglari organik kimyo uchun */
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        
+        .theory-badge { background: #059669; }
+        .hydrocarbons-badge { background: #3b82f6; }
+        .alkanes-badge { background: #1d4ed8; }
+        .alkenes-badge { background: #3b82f6; }
+        .alkynes-badge { background: #7c3aed; }
+        .aromatic-badge { background: #dc2626; }
+        .alcohols-badge { background: #d97706; }
+        .carbonyl-badge { background: #8b5cf6; }
+        .carboxylic-badge { background: #10b981; }
+        .carbohydrates-badge { background: #059669; }
+        .practical-badge { background: #ef4444; }
+        .industry-badge { background: #6366f1; }
+        
+        /* Sahifalar soni ko'rsatkichlari */
+        .page-number {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-style: italic;
+            margin-left: 5px;
+        }
+        
+        /* Kimyoviy formulalar uchun */
+        .chemical-formula {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-style: italic;
+            color: #374151;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="10-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>10-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">10-sinf Kimyo</h1>
+                <p class="class-subtitle">4 ta bob, 39 ta § - Organik kimyo asoslari</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- KIRISH -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">K</div>
+                <div class="group-badge theory-badge">Kirish</div>
+                <h2 class="chapter-title">ORGANIK KIMYONING TUZILISH NAZARIYASI HAQIDA DASTLABKI TUSHUNCHALAR</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10-sinf organik kimyo kursiga kirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BOB: NAZARIY ASOSLAR -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">I</div>
+                <div class="group-badge theory-badge">Nazariya</div>
+                <h2 class="chapter-title">I BOB. ORGANIK KIMYONING NAZARIY ASOSLARI<span class="page-number">6</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.1. Organik kimyo tarixi. Organik birikmalarning o'ziga xos xususiyatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.2. Organik birikmalar tuzilish nazariyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.3. Organik birikmalarda uglerodning valentligi va oksidlanish darajasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.4. Izomeriya va uning turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BOB DAVOMI -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">I</div>
+                <div class="group-badge theory-badge">Nomenklatura</div>
+                <h2 class="chapter-title">ORGANIK BIRIKMALARNING SINFI VA NOMLARI<span class="page-number">22</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.5. Organik birikmalarning sinflanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.6. Organik birikmalarga xos reaksiya turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.7. Organik birikmalar nomenklaturasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BOB: AMALIY MASHG'ULOT -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">IA</div>
+                <div class="group-badge practical-badge">Amaliy</div>
+                <h2 class="chapter-title">AMALIY MASHG'ULOTLAR<span class="page-number">33</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.8. Organik birikmalar nomenklaturasi va izomeriyasiga oid masala va mashqlar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.9. Organik birikmalarning namunalari bilan tanishish va qiyoslash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1.10. Organik birikmalar tarkibini tahlil qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: UGLEDORODLAR KIRISH -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge hydrocarbons-badge">Uglevodorodlar</div>
+                <h2 class="chapter-title">II BOB. UGLEVODORODLAR<span class="page-number">38</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.1. Alkanlar - to'yingan uglevodorodlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.2. Alkanlarning izomeriyasi va nomlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: ALKANLAR -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge alkanes-badge">Alkanlar</div>
+                <h2 class="chapter-title">ALKANLARNING XOSSALARI<span class="page-number">46</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.3. Alkanlarning olinishi va fizik xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.4. Alkanlarning kimyoviy xossalari va ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: SIKLOALKANLAR -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge alkanes-badge">Sikloalkanlar</div>
+                <h2 class="chapter-title">SIKLOALKANLAR<span class="page-number">51</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.5. Sikloalkanlarning tuzilishi. Izomeriyasi va nomlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.6. Sikloalkanlarning olinishi, xossalari va ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: ALKENLAR -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge alkenes-badge">Alkenlar</div>
+                <h2 class="chapter-title">ALKENLAR (To'yinmagan uglevodorodlar)<span class="page-number">56</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.7. Alkenlar. Nomenklaturasi. Izomeriyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.8. Alkenlarning olinishi, xossalari va ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.9. Amaliy mashg'ulot. Etilenning olinishi va xossalarini o'rganish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: ALKADIENLAR -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge alkenes-badge">Alkadiyenlar</div>
+                <h2 class="chapter-title">ALKADIENLAR VA KAUCHUK<span class="page-number">63</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.10. Alkadiyenlar. Gomologik qatori. Izomeriyasi. Nomlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.11. Alkadiyenlarning olinishi, xossalari, ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.12. Kauchuk. Rezina</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: ALKINLAR -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge alkynes-badge">Alkinlar</div>
+                <h2 class="chapter-title">ALKINLAR<span class="page-number">72</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.13. Alkinlar. Gomologik qatori. Izomeriyasi. Nomlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.14. Alkinlarning olinishi, xossalari, ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: AROMATIK UGLEDORODLAR -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge aromatic-badge">Aromatiklar</div>
+                <h2 class="chapter-title">AROMATIK UGLEVODORODLAR<span class="page-number">77</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.15. Aromatik uglevodorodlar. Gomologik qatori. Izomeriyasi. Nomlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.16. Aromatik uglevodorodlarning olinishi, xossalari, ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.17. Stirol, uning olinishi, xossalari, ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: TABIIY MANBALAR -->
+            <div class="chapter-card" style="animation-delay: 0.65s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge industry-badge">Tabiiy manbalar</div>
+                <h2 class="chapter-title">UGLEVODORODLARNING TABIIY MANBALARI<span class="page-number">84</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.18. Uglevodorodlarning tabiiy manbalari. Tabiiy gaz</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.19. Neft va neftni qayta ishlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.20. Toshko'mir</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB: AMALIY MASHG'ULOT -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">IIA</div>
+                <div class="group-badge practical-badge">Amaliy</div>
+                <h2 class="chapter-title">AMALIY MASHG'ULOT VA MASALALAR<span class="page-number">95</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.21. Uglevodorodlarning shar sterjenli va masshtabli modellarini yasash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.22. Uglevodorodlarning tabiiy manbalari, ularni qayta ishlash mahsulotlaridan samarali foydalanish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.23. Uglevodorodlarning asosiy sinflariga oid masala va mashqlar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2.24. Bob yuzasidan topshiriqlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: SPIRTLAR -->
+            <div class="chapter-card" style="animation-delay: 0.75s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge alcohols-badge">Spirtlar</div>
+                <h2 class="chapter-title">III BOB. KISLORODLI ORGANIK BIRIKMALAR<span class="page-number">106</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.1. To'yingan bir atomli spirtlar. Gomologik qatori. Nomenklaturasi. Izomeriyasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.2. To'yingan bir atomli spirtlarning olinishi, xossalari va ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.3. Ko'p atomli spirtlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: KO'P ATOMILI SPIRTLAR -->
+            <div class="chapter-card" style="animation-delay: 0.8s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge alcohols-badge">Ko'p atomlilar</div>
+                <h2 class="chapter-title">KO'P ATOMILI SPIRTLAR<span class="page-number">119</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.4. Etilenglikol. Glitserinning xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.5. Amaliy mashg'ulot. Ko'p atomli spirtlarga oid tajribalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.6. Fenollar va aromatik spirtlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.7. Fenollar va aromatik spirtlar. Olinishi. Ishlatilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: EFIRLAR VA ALDEGIDLAR -->
+            <div class="chapter-card" style="animation-delay: 0.85s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge carbonyl-badge">Efirlar</div>
+                <h2 class="chapter-title">EFIRLAR VA ALDEGIDLAR<span class="page-number">130</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.8. Oddiy efirlar. Olinishi va xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.9. Oksobirikmalar. Aldegidlar. Olinishi va xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.10. Amaliy mashg'ulot. Spirtlar va aldegidlarga xos bo'lgan reaksiyalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: KETONLAR VA KISLOTALAR -->
+            <div class="chapter-card" style="animation-delay: 0.9s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge carbonyl-badge">Ketonlar</div>
+                <h2 class="chapter-title">KETONLAR VA KARBON KISLOTALAR<span class="page-number">137</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.11. Ketonlar. Olinishi va xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.12. Karbon kislotalar. Olinishi va xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.13. Karbon kislotalar mavzusiga oid masalalar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: MURAKKAB EFIRLAR VA YOG'LAR -->
+            <div class="chapter-card" style="animation-delay: 0.95s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge carboxylic-badge">Murakkab efirlar</div>
+                <h2 class="chapter-title">MURAKKAB EFIRLAR VA YOG'LAR<span class="page-number">146</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.14. Murakkab efirlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.15. Amaliy mashg'ulot. O'simliklar tarkibidagi murakkab efirlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.16. Yog'lar. Olinishi va xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.17. Amaliy mashg'ulot. Yog'lardan sovun olish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: UGLEDODLAR -->
+            <div class="chapter-card" style="animation-delay: 1s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge carbohydrates-badge">Uglevodlar</div>
+                <h2 class="chapter-title">UGLEVODLAR<span class="page-number">156</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.18. Uglevodlar. Monosaxaridlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.19. Disaxaridlar. Maltoza. Saxaroza</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.20. Polisaxaridlar. Kraxmal. Sellyuloza</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.21. Amaliy mashg'ulot. Uglevodlarga oid tajribalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB: YAKUNIY MASHG'ULOT -->
+            <div class="chapter-card" style="animation-delay: 1.05s">
+                <div class="chapter-number">IIIM</div>
+                <div class="group-badge practical-badge">Yakuniy</div>
+                <h2 class="chapter-title">III BOB YAKUNIY MASHG'ULOTLAR<span class="page-number">169</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.22. Tabiiy va sun'iy tolalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.23. Organik birikmalarni o'ziga xos bo'lgan reaksiyalar asosida aniqlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.24. Mavzuga doir masala va mashqlar yechish (1)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3.25. Mavzuga doir masala va mashqlar yechish (2)</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV BOB: SANOAT VA IQTISOD -->
+            <div class="chapter-card" style="animation-delay: 1.1s">
+                <div class="chapter-number">IV</div>
+                <div class="group-badge industry-badge">Sanoat</div>
+                <h2 class="chapter-title">IV BOB. ORGANIK KIMYO SANOATI VA IQTISODI<span class="page-number">182</span></h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.1. Organik moddalarni ishlab chiqarish sanoati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.2. Organik chiqindilar va ularni qayta ishlash texnologiyalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4.3. Amaliy mashg'ulot. Qog'ozni qayta ishlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ORGANIK KIMYO YAKUNI -->
+            <div class="chapter-card" style="animation-delay: 1.15s">
+                <div class="chapter-number">Y</div>
+                <div class="group-badge theory-badge">Yakun</div>
+                <h2 class="chapter-title">ORGANIK KIMYO KURSINI YAKUNLASH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10-sinf organik kimyo kursini takrorlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Organik birikmalarni aniqlash usullari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Test topshiriqlari to'plami</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="10-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 10-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 10-sinf kimyo organik kimyo');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        
+        // Boshqa YouTube havolalarini ham himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+        
+        // Stagger animation delay for cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.chapter-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${0.1 + (index * 0.05)}s`;
+            });
+        });
+    </script>
+</body>
+</html>

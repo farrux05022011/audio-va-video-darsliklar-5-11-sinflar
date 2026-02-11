@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>6-sinf Tabiiy Fan | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="6-sinf Tabiiy Fan darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar (Tabiiy fan uchun yashil ranglar) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        .copyright-notice {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(22, 163, 74, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .class-header {
+            background: linear-gradient(90deg, #16a34a, #15803d 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(22, 163, 74, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #16a34a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #15803d;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #16a34a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdf4;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #16a34a;
+        }
+        
+        .topic-link:hover {
+            background: #dcfce7;
+            color: #16a34a;
+            transform: translateX(5px);
+            border-left-color: #15803d;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #16a34a;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #16a34a, #15803d);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .subject-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .biology-badge { background: #22c55e; color: white; }
+        .physics-badge { background: #3b82f6; color: white; }
+        .geography-badge { background: #8b5cf6; color: white; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="6-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>6-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">6-sinf Tabiiy Fan</h1>
+                <p class="class-subtitle">10 ta bo'lim, 20+ mavzu - Video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- 1. Oziqlanish va hazm qilish -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">1</div>
+                <div class="subject-badge biology-badge">Biologiya</div>
+                <h2 class="chapter-title">Oziqlanish va hazm qilish</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=It8FOL3E8g8" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">1.1. Ratsional ovqatlanish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=XZLjLMznG8U" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">1.2. Ovqat hazm qilish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2. Nafas olish va qon aylanish -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">2</div>
+                <div class="subject-badge biology-badge">Biologiya</div>
+                <h2 class="chapter-title">Nafas olish va qon aylanish</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=7mBXRK_pffI" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">2.1. Nafas sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=7cikJ1EpUWY" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">2.2. Qon aylanish sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3. Moddalarning fizik xossalari -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">3</div>
+                <div class="subject-badge physics-badge">Fizika</div>
+                <h2 class="chapter-title">Moddalarning fizik xossalari</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=1B5hmfa4Ku4" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">3.1. Moddalarning asosiy xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=1sXVFVKzE_g" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">3.2. Moddalarning holat o'zgarishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4. Fizik jarayonlar va o'zgarishlar -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">4</div>
+                <div class="subject-badge physics-badge">Fizika</div>
+                <h2 class="chapter-title">Fizik jarayonlar va o'zgarishlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=-oPIa1OXAf4" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">4.1. Fizik o'zgarishlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 5. Kuch va gravitatsiya -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">5</div>
+                <div class="subject-badge physics-badge">Fizika</div>
+                <h2 class="chapter-title">Kuch va gravitatsiya</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=-8l0GwrMs7Y" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">5.1. Massa, og'irlik va gravitatsiya kuchi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=Ht66sUTYgPM" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">5.2. Harakatlanayotgan jismlarga ta'sir qiluvchi kuchlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6. Yorug'lik -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">6</div>
+                <div class="subject-badge physics-badge">Fizika</div>
+                <h2 class="chapter-title">Yorug'lik</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=KccnUB7YXMQ" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">6.1. Yorug'likning qaytishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=lPQHZMZPsZU" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">6.2. Yorug'likning sinishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 7. Elektr -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">7</div>
+                <div class="subject-badge physics-badge">Fizika</div>
+                <h2 class="chapter-title">Elektr</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=PGxj-U8IUkI" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">7.1. Elektr zanjir sxemalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=WiV1gwAI46Q" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">7.2. Elektr zanjir turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 8. Tog' jinslari -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">8</div>
+                <div class="subject-badge geography-badge">Geografiya</div>
+                <h2 class="chapter-title">Tog' jinslari</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=E6fXKn4goR8" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">8.1. Tog' jinslarining turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=_FbKMbDxQWI" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">8.2. Tog' jinslarining o'zgarishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 9. Tuproq -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">9</div>
+                <div class="subject-badge geography-badge">Geografiya</div>
+                <h2 class="chapter-title">Tuproq</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=hO-j4HwnWGA" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">9.1. Tuproq turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=UF1Q4yvDMvQ" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">9.2. Tuproq tarkibi va o'simliklarning o'sishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 10. Quyosh sistemasi -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">10</div>
+                <div class="subject-badge geography-badge">Geografiya</div>
+                <h2 class="chapter-title">Quyosh sistemasi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=odA6LCgFtoM" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">10.1. Quyosh sistemasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=-Y3Qa1WMiZw" class="topic-link" target="_blank" rel="noopener noreferrer">
+                            <span class="topic-name">10.2. Oyning fazalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="6-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 6-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

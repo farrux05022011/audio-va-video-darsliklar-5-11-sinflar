@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>5-sinf Tabiiy Fanlar | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="5-sinf Tabiiy fanlar darsliklari">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        
+        /* Ogohlantirish yorlig'i - YANGI QO'SHILDI */
+        .copyright-notice {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Header */
+        .class-header {
+            background: linear-gradient(90deg, #0ea5e9 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.2);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .class-info {
+            flex: 1;
+        }
+        
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        /* Asosiy kontent */
+        .main-content {
+            padding: 30px 20px;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        /* Bob kartalari */
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #3b82f6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #10b981;
+        }
+        
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #3b82f6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1e293b;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+        
+        /* Mavzular ro'yxati */
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-item {
+            margin-bottom: 15px;
+        }
+        
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s ease;
+            border-left: 3px solid #10b981;
+        }
+        
+        .topic-link:hover {
+            background: #e0f2fe;
+            color: #0ea5e9;
+            transform: translateX(5px);
+            border-left-color: #3b82f6;
+        }
+        
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .video-icon {
+            color: #ef4444;
+            font-size: 1.2rem;
+        }
+        
+        /* Kontrollar */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .top-btn {
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        .home-btn {
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        .class-footer {
+            background: #1e293b;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Audio player */
+        audio {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        audio::-webkit-media-controls-panel {
+            background-color: #f1f5f9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .back-button {
+                align-self: flex-start;
+            }
+            
+            .class-title {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+        
+        /* Animatsiyalar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <!-- YANGI: Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="5-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>5-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">5-sinf Tabiiy Fanlar</h1>
+                <p class="class-subtitle">10 ta bob - Har bir mavzu uchun video darslar</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- 1-bob -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">1</div>
+                <h2 class="chapter-title">Gulli o'simliklar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://youtu.be/t3qGElZrDbo" class="topic-link" target="_blank">
+                            <span class="topic-name">1.1. Gul - Qismlari va vazifalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=-mc69ZCNVAI" class="topic-link" target="_blank">
+                            <span class="topic-name">1.2. Gulli o'simliklarning ko'payishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=RcrWOI57YqI" class="topic-link" target="_blank">
+                            <span class="topic-name">1.3. Urug'larning unib chiqishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2-bob -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">2</div>
+                <h2 class="chapter-title">Yashash muhitiga moslanish</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=LlKYhxLsG04" class="topic-link" target="_blank">
+                            <span class="topic-name">2.1. Yashash muhitiga moslanish tushunchasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=t3qGElZrDbo" class="topic-link" target="_blank">
+                            <span class="topic-name">2.2. Gulli o'simliklarning moslanishlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=im8GZBoR9xQ" class="topic-link" target="_blank">
+                            <span class="topic-name">2.3. Yirtqichlar va o'ljalarning moslanishlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3-bob -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">3</div>
+                <h2 class="chapter-title">Moddalarning holati</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=gUnC47C-TTw" class="topic-link" target="_blank">
+                            <span class="topic-name">3.1. Qattiq, suyuq va gazsimon moddalar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=m6uTXf3k1Xc" class="topic-link" target="_blank">
+                            <span class="topic-name">3.2. Bug'lanish va kondensatsiya</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 4-bob -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">4</div>
+                <h2 class="chapter-title">Suvning xossalari</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=4fFq_AJkD90" class="topic-link" target="_blank">
+                            <span class="topic-name">4.1. Suvning fizik xossalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=A_fezPXlIiQ" class="topic-link" target="_blank">
+                            <span class="topic-name">4.2. Erituvchi, eruvchi va eritma</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 5-bob -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">5</div>
+                <h2 class="chapter-title">Kuchlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=cjfXSspyN74" class="topic-link" target="_blank">
+                            <span class="topic-name">5.1. Kuchlarning turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=T2hQSSE3Lbo" class="topic-link" target="_blank">
+                            <span class="topic-name">5.2. Kuch chizmalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 6-bob -->
+            <div class="chapter-card" style="animation-delay: 0.6s">
+                <div class="chapter-number">6</div>
+                <h2 class="chapter-title">Tovush</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=y4zWZKVR0kI" class="topic-link" target="_blank">
+                            <span class="topic-name">6.1. Tovushning hosil bo'lishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=rHVYQ-hu5AA" class="topic-link" target="_blank">
+                            <span class="topic-name">6.2. Tovushning balandligi va qattiqligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 7-bob -->
+            <div class="chapter-card" style="animation-delay: 0.7s">
+                <div class="chapter-number">7</div>
+                <h2 class="chapter-title">Magnitlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=b5orUeNSzwM" class="topic-link" target="_blank">
+                            <span class="topic-name">7.1. Magnitlar va magnetik materiallar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=RxEg7WHqe3g" class="topic-link" target="_blank">
+                            <span class="topic-name">7.2. Magnit kuchi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 8-bob -->
+            <div class="chapter-card" style="animation-delay: 0.8s">
+                <div class="chapter-number">8</div>
+                <h2 class="chapter-title">Atmosfera</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=sX6Jm3eROtg" class="topic-link" target="_blank">
+                            <span class="topic-name">8.1. Atmosfera tuzilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 9-bob -->
+            <div class="chapter-card" style="animation-delay: 0.9s">
+                <div class="chapter-number">9</div>
+                <h2 class="chapter-title">Atrof-muhit ifloslanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/shorts/tuP7W4OhdZQ" class="topic-link" target="_blank">
+                            <span class="topic-name">9.1. Atrof-muhit ifloslanishi tushunchasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=UOMvEv_ZLtI" class="topic-link" target="_blank">
+                            <span class="topic-name">9.2. Ifloslanish turlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 10-bob -->
+            <div class="chapter-card" style="animation-delay: 1s">
+                <div class="chapter-number">10</div>
+                <h2 class="chapter-title">Yer sayyorasi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=5nL673g0vVw" class="topic-link" target="_blank">
+                            <span class="topic-name">10.1. Yerning aylanish orbitasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="https://www.youtube.com/watch?v=aAmOhCRH4J4" class="topic-link" target="_blank">
+                            <span class="topic-name">10.2. Tabiiy va sun'iy yo'ldoshlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Kontrollar -->
+        <div class="controls">
+            <button class="control-btn top-btn" id="topBtn">
+                <i class="fas fa-arrow-up"></i>
+                <span>Yuqoriga</span>
+            </button>
+            <a href="5-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i>
+                <span>5-sinf fanlariga</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi | 5-sinf Tabiiy Fanlar</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('5-sinf Tabiiy Fanlar sahifasi yuklandi');
+        
+        // 1. Yuqoriga qaytish tugmasi
+        const topBtn = document.getElementById('topBtn');
+        if (topBtn) {
+            topBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // 2. Bob kartalari animatsiyasi
+        const chapterCards = document.querySelectorAll('.chapter-card');
+        chapterCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 * (index + 1));
+            
+            // Hover effektlari
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.08)';
+            });
+        });
+        
+        // 3. Video linklariga bosilganda ogohlantirish
+        const videoLinks = document.querySelectorAll('.topic-link[href*="youtube"], .topic-link[href*="youtu.be"]');
+        videoLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Avval YouTube sahifasiga ochilsin
+                // Orqaga qaytish uchun kichik animatsiya
+                this.style.opacity = '0.7';
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                }, 300);
+                
+                // Konsolga xabar chiqaramiz
+                console.log('YouTube videosiga yoʻnaltirilmoqda:', this.href);
+            });
+        });
+        
+        // 4. Orqaga tugmasi
+        const backBtn = document.querySelector('.back-button');
+        if (backBtn) {
+            backBtn.addEventListener('click', function(e) {
+                this.style.opacity = '0.7';
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                }, 300);
+            });
+        }
+        
+        // 5. Sahifaga kirish animatsiyasi
+        document.body.style.opacity = '0';
+        setTimeout(() => {
+            document.body.style.transition = 'opacity 0.4s ease';
+            document.body.style.opacity = '1';
+        }, 100);
+        
+        // 6. Ogohlantirish yorlig'iga hover effekt
+        const copyrightNotice = document.querySelector('.copyright-notice');
+        if (copyrightNotice) {
+            copyrightNotice.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(2px)';
+                this.style.boxShadow = '0 4px 15px rgba(245, 158, 11, 0.4)';
+            });
+            
+            copyrightNotice.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 2px 10px rgba(245, 158, 11, 0.3)';
+            });
+        }
+    });
+    </script>
+</body>
+</html>

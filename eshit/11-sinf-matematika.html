@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>11-sinf Matematika | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="10-sinf Matematika darsliklari: Hosila, Integral, Ma'lumotlar tahlili">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar — Matematika uchun ko'k-yashil ranglar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: #0f766e;
+        }
+       
+        .copyright-notice {
+            background: linear-gradient(90deg, #0ea5e9, #14b8a6);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(14, 165, 233, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+       
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+       
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+       
+        .class-header {
+            background: linear-gradient(90deg, #0ea5e9, #14b8a6 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.2);
+        }
+       
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+       
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+       
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-5px);
+        }
+       
+        .class-info {
+            flex: 1;
+        }
+       
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+       
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+       
+        .main-content {
+            padding: 30px 20px;
+        }
+       
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+       
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #0ea5e9;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #14b8a6;
+        }
+       
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #0ea5e9;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+       
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #0f766e;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #d1fae5;
+        }
+       
+        .topic-list {
+            list-style: none;
+        }
+       
+        .topic-item {
+            margin-bottom: 15px;
+        }
+       
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #f0fdfa;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #115e59;
+            transition: all 0.2s ease;
+            border-left: 3px solid #0ea5e9;
+        }
+       
+        .topic-link:hover {
+            background: #e0f2fe;
+            color: #0ea5e9;
+            transform: translateX(5px);
+            border-left-color: #14b8a6;
+        }
+       
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+       
+        .video-icon {
+            color: #0ea5e9;
+            font-size: 1.2rem;
+        }
+       
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+       
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+       
+        .top-btn {
+            background: linear-gradient(90deg, #0ea5e9, #14b8a6);
+            color: white;
+        }
+       
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+       
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+       
+        .class-footer {
+            background: #0f766e;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+       
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+       
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+       
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+           
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+           
+            .back-button {
+                align-self: flex-start;
+            }
+           
+            .class-title {
+                font-size: 1.6rem;
+            }
+           
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+           
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+           
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+       
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+       
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+       
+        .hosila-badge { background: #0ea5e9; }
+        .integral-badge { background: #059669; }
+        .ehtimollik-badge { background: #7c3aed; }
+        .takror-badge { background: #ea580c; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="11-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>11-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">11-sinf Matematika</h1>
+                <p class="class-subtitle">Hosila, Integral, Ma'lumotlar tahlili va Ehtimollik</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- I BOB. HOSILA VA UNING TATBIQLARI -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">I</div>
+                <div class="group-badge hosila-badge">I BOB</div>
+                <h2 class="chapter-title">HOSILA VA UNING TATBIQLARI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1-2. Oʻzgaruvchi miqdorlar orttirmalarining nisbati va uning ma'nosi. Urinma ta'rifi. Funksiya orttirmasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3-4. Limit haqida tushuncha</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5-6. Hosila, uning geometrik va fizik ma'nosi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7-9. Hosilani hisoblash qoidalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10-12. Murakkab funksiyaning hosilasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">13-14. Funksiya grafigiga oʻtkazilgan urinma va normal tenglamalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">15-17. Masalalar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">18-21. Hosila yordamida funksiyani tekshirish va grafiklarni yasash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">22-25. Geometrik, fizik, iqtisodiy mazmunli ekstremal masalalarni yechishda differensial hisob usullari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">26-28. Taqribiy hisoblashlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">29-32. Hosila yordamida modellashtirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">33-36. Masalalar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB. INTEGRAL VA UNING TATBIQLARI -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge integral-badge">II BOB</div>
+                <h2 class="chapter-title">INTEGRAL VA UNING TATBIQLARI</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">37-39. Boshlang'ich funksiya va aniqmas integral tushunchalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">40-43. Integrallar jadvali. Integrallashning eng sodda qoidalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">44-46. Aniq integral. Nyuton-Leybnis formulasi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">47-50. Aniq integralning tatbiqlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">51. Taqribiy integrallash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">52-56. Masalalar yechish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB. MA'LUMOTLAR TAHLILI. EHTIMOLLIK -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge ehtimollik-badge">III BOB</div>
+                <h2 class="chapter-title">MA'LUMOTLAR TAHLILI. EHTIMOLLIK</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">57-58. Kombinatorika masalalari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">59-60. Nyuton binomi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">61-64. Statistik ma'lumotlar. Statistik ma'lumotlarning turli ko'rinishlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">65-67. O'rta qiymat, moda va mediana. Chetlashish, standart chetlashish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">68-70. Ikkita tur ma'lumotlar o'rtasida bog'liqlikni tadqiq qilish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">71-73. Tasodifiy hodisalar va ularning ehtimolligi haqida tushuncha</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">74-77. Qarama-qarshi hodisa. Hodisalar ustida amallar va ularni Eyler-Venn diagrammalarida tasvirlash</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">78-80. Ehtimolliklarni qo'shish va ko'paytirish. Hodisalarning ehtimolligini hisoblash usullari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">81-85. Binomial va normal taqsimot haqida tushuncha</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV BOB. TAKRORLASH -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">IV</div>
+                <div class="group-badge takror-badge">IV BOB</div>
+                <h2 class="chapter-title">ALGEBRA VA ANALIZ ASOSLARINI TAKRORLASH</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">86-93. Algebra va analiz asoslarini takrorlashga oid mashqlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="11-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 11-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 11-sinf matematika O‘zbekiston');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+       
+        // YouTube havolalarini himoya10 qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>11-sinf Tarix | Eshitib O'qi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="11-sinf Tarix darsliklari: O‘zbekiston mustaqillik yillarida">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        /* Umumiy stillar — Tarix uchun jigarrang-sariq tonlar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background: linear-gradient(135deg, #fdfcfb 0%, #f8f1e9 100%);
+            min-height: 100vh;
+            color: #2d1b12;
+        }
+       
+        .copyright-notice {
+            background: linear-gradient(90deg, #8b5e3c, #a67c52);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(139, 94, 60, 0.3);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+       
+        .copyright-notice i {
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+       
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+       
+        .class-header {
+            background: linear-gradient(90deg, #8b5e3c, #a67c52 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(139, 94, 60, 0.2);
+        }
+       
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+       
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+       
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-5px);
+        }
+       
+        .class-info {
+            flex: 1;
+        }
+       
+        .class-title {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+       
+        .class-subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+       
+        .main-content {
+            padding: 30px 20px;
+        }
+       
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+       
+        .chapter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #8b5e3c;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-left-color: #a67c52;
+        }
+       
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #8b5e3c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+       
+        .chapter-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #2d1b12;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #e2d5c3;
+        }
+       
+        .topic-list {
+            list-style: none;
+        }
+       
+        .topic-item {
+            margin-bottom: 15px;
+        }
+       
+        .topic-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: #fdf8f2;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #4a3c35;
+            transition: all 0.2s ease;
+            border-left: 3px solid #8b5e3c;
+        }
+       
+        .topic-link:hover {
+            background: #f8f1e9;
+            color: #8b5e3c;
+            transform: translateX(5px);
+            border-left-color: #a67c52;
+        }
+       
+        .topic-name {
+            font-weight: 500;
+            flex: 1;
+        }
+       
+        .video-icon {
+            color: #8b5e3c;
+            font-size: 1.2rem;
+        }
+       
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+       
+        .control-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+       
+        .top-btn {
+            background: linear-gradient(90deg, #8b5e3c, #a67c52);
+            color: white;
+        }
+       
+        .home-btn {
+            background: linear-gradient(90deg, #059669, #047857);
+            color: white;
+        }
+       
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+       
+        .class-footer {
+            background: #2d1b12;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+       
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+       
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+       
+        @media (max-width: 768px) {
+            .content-container {
+                grid-template-columns: 1fr;
+            }
+           
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+           
+            .back-button {
+                align-self: flex-start;
+            }
+           
+            .class-title {
+                font-size: 1.6rem;
+            }
+           
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+           
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+           
+            .copyright-notice {
+                font-size: 0.85rem;
+                padding: 12px 15px;
+            }
+        }
+       
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
+        .chapter-card {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+       
+        .group-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+       
+        .history-badge { background: #8b5e3c; }
+        .reform-badge { background: #a67c52; }
+        .foreign-badge { background: #c05621; }
+    </style>
+</head>
+<body>
+    <!-- Mualliflik huquqi ogohlantirishi -->
+    <div class="copyright-notice">
+        <i class="fas fa-exclamation-circle"></i>
+        Biz mualliflik huquqini buzmaslik uchun siz tanlagan videoga to'g'ridan-to'g'ri yo'naltiramiz
+    </div>
+
+    <!-- Header -->
+    <header class="class-header">
+        <div class="header-container">
+            <a href="11-sinf.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                <span>11-sinf fanlariga qaytish</span>
+            </a>
+            <div class="class-info">
+                <h1 class="class-title">11-sinf Tarix</h1>
+                <p class="class-subtitle">O‘zbekiston Respublikasi mustaqillik yillarida</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <!-- Kirish -->
+            <div class="chapter-card" style="animation-delay: 0.1s">
+                <div class="chapter-number">Kirish</div>
+                <div class="group-badge history-badge">Kirish</div>
+                <h2 class="chapter-title">Kirish</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">Kirish</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- I BOB -->
+            <div class="chapter-card" style="animation-delay: 0.15s">
+                <div class="chapter-number">I</div>
+                <div class="group-badge reform-badge">I BOB</div>
+                <h2 class="chapter-title">Mustaqillikning e’lon qilinishi va ijtimoiy-siyosiy islohotlarning boshlanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">1-mavzu. O‘zbekiston Respublikasi mustaqilligining qo‘lga kiritilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">2-mavzu. O‘zbekiston Respublikasi milliy davlatchiligining shakllanishi va rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- II BOB -->
+            <div class="chapter-card" style="animation-delay: 0.2s">
+                <div class="chapter-number">II</div>
+                <div class="group-badge history-badge">II BOB</div>
+                <h2 class="chapter-title">O‘zbekistonda fuqarolik jamiyatining shakllanishi va rivojlanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">3-mavzu. Fuqarolik jamiyati g‘oyasining rivojlanish tarixi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">4-mavzu. O‘zbekistonda fuqarolik jamiyati rivojlanishining asosiy bosqichlari va istiqbollari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- III BOB -->
+            <div class="chapter-card" style="animation-delay: 0.25s">
+                <div class="chapter-number">III</div>
+                <div class="group-badge reform-badge">III BOB</div>
+                <h2 class="chapter-title">O‘zbekistonda iqtisodiy islohotlar va ijtimoiy siyosat</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">5-mavzu. O‘zbek modelining ishlab chiqilishi. Iqtisodiy islohotlarning boshlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">6-mavzu. Mamlakat ishlab chiqarish salohiyatining oshirilishi va jahon iqtisodiy tizimiga integratsiyalashuvi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">7-mavzu. Ijtimoiy siyosat va uning amalga oshirilish bosqichlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IV BOB -->
+            <div class="chapter-card" style="animation-delay: 0.3s">
+                <div class="chapter-number">IV</div>
+                <div class="group-badge history-badge">IV BOB</div>
+                <h2 class="chapter-title">O‘zbekistonda etnik va konfessiyalararo munosabatlar</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">8-mavzu. O‘zbekistonda millatlararo munosabatlar va bag‘rikenglik</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">9-mavzu. O‘zbekistonda konfessiyalararo munosabatlar</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- V BOB -->
+            <div class="chapter-card" style="animation-delay: 0.35s">
+                <div class="chapter-number">V</div>
+                <div class="group-badge reform-badge">V BOB</div>
+                <h2 class="chapter-title">Ta’lim tizimi islohotlari va kadrlar tayyorlash</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">10-mavzu. Umumiy, o‘rta, o‘rta maxsus ta’lim tizimi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">11-mavzu. Oliy ta’lim va undan keyingi ta’limning takomillashtirilishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VI BOB -->
+            <div class="chapter-card" style="animation-delay: 0.4s">
+                <div class="chapter-number">VI</div>
+                <div class="group-badge history-badge">VI BOB</div>
+                <h2 class="chapter-title">Mustaqillik yillarida ilm-fan va sportning rivojlanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">12-mavzu. O‘zbekistonda ilm-fan</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">13-mavzu. O‘zbekiston Respublikasida jismoniy tarbiya va sportning rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">14-mavzu. O‘zbekistonda yoshlar siyosati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VII BOB -->
+            <div class="chapter-card" style="animation-delay: 0.45s">
+                <div class="chapter-number">VII</div>
+                <div class="group-badge history-badge">VII BOB</div>
+                <h2 class="chapter-title">Mustaqillik yillarida ma’naviy va madaniy taraqqiyot</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">15-mavzu. O‘zbekistonda ma’naviy va tarixiy merosning tiklanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">16-mavzu. O‘zbekistonda madaniyat va san’at</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- VIII BOB -->
+            <div class="chapter-card" style="animation-delay: 0.5s">
+                <div class="chapter-number">VIII</div>
+                <div class="group-badge foreign-badge">VIII BOB</div>
+                <h2 class="chapter-title">O‘zbekiston Respublikasining tashqi siyosati va ikki tomonlama munosabatlari</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">17-mavzu. O‘zbekiston Respublikasi Tashqi siyosiy faoliyatining shakllanish va uning ustivor yo‘nalishlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">18-mavzu. O‘zbekistonning Markaziy Osiyo mamlakatlari bilan o‘zaro hamkorligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">19-mavzu. O‘zbekiston Respublikasining Rossiya, Xitoy va AQSH bilan o‘zaro munosabatlari</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">20-mavzu. O‘zbekistonning Yaponiya, Koreya Respublikasi va Hindiston bilan ikkitomonlama aloqalarining rivojlanishi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- IX BOB -->
+            <div class="chapter-card" style="animation-delay: 0.55s">
+                <div class="chapter-number">IX</div>
+                <div class="group-badge foreign-badge">IX BOB</div>
+                <h2 class="chapter-title">O‘zbekiston Respublikasining ko‘p tomonlama hamkorlik aloqalarining rivojlanishi</h2>
+                <ul class="topic-list">
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">21-mavzu. O‘zbekistonning Birlashgan Millatlar Tashkiloti doirasidagi faoliyati va tinchlikparvar tashqi siyosati</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                    <li class="topic-item">
+                        <a href="#" class="topic-link">
+                            <span class="topic-name">22-mavzu. O‘zbekistonning mintaqaviy tashkilotlar doirasida ko‘ptomonlama hamkorligi</span>
+                            <i class="fas fa-play-circle video-icon"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <i class="fas fa-arrow-up"></i> Sahifa boshiga
+            </button>
+            <a href="11-sinf.html" class="control-btn home-btn">
+                <i class="fas fa-home"></i> 11-sinf fanlariga qaytish
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="class-footer">
+        <div class="footer-container">
+            <p class="footer-text">© 2026 Eshitib O'qi loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Barcha # havolalarni YouTube qidiruviga o'zgartirish
+        document.querySelectorAll('.topic-link[href="#"]').forEach(link => {
+            const topicName = link.querySelector('.topic-name').textContent;
+            const searchQuery = encodeURIComponent(topicName + ' 11-sinf tarix O‘zbekiston mustaqillik');
+            link.href = `https://www.youtube.com/results?search_query=${searchQuery}`;
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+       
+        // YouTube havolalarini himoya qilish
+        document.querySelectorAll('a').forEach(link => {
+            if (link.href.includes('youtube.com')) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            }
+        });
+    </script>
+</body>
+</html>

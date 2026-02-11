@@ -1,0 +1,362 @@
+/* ========== ASOSIY SOZLAMALAR ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    min-height: 100vh;
+}
+
+.header-container, .content-container, .footer-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== HEADER ========== */
+.class-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    padding: 40px 0;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.class-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(-8px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.back-button i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.back-button:hover i {
+    transform: translateX(-3px);
+}
+
+.class-info {
+    text-align: center;
+    color: white;
+}
+
+.class-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.class-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    padding: 0 20px 60px;
+}
+
+.subjects-intro {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.intro-title {
+    font-size: 2.5rem;
+    color: #4f46e5;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.intro-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ========== FANLAR GRID ========== */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.subject-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.subject-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #4f46e5, #7c3aed);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Fan ikonkasi */
+.subject-icon {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #4f46e5;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* Fan nomi */
+.subject-details {
+    flex: 1;
+}
+
+.subject-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+/* Status (check mark) */
+.subject-status {
+    font-size: 1.8rem;
+    color: #10b981;
+    transition: all 0.3s ease;
+}
+
+/* Hover effektlari */
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+    border-color: #4f46e5;
+}
+
+.subject-card:hover::before {
+    opacity: 1;
+}
+
+.subject-card:hover .subject-icon {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.subject-card:hover .subject-name {
+    color: #4f46e5;
+}
+
+.subject-card:hover .subject-status {
+    transform: scale(1.2);
+    color: #059669;
+}
+
+/* ========== FOOTER ========== */
+.class-footer {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    padding: 35px 0;
+    border-radius: 30px 30px 0 0;
+    margin-top: 60px;
+    position: relative;
+}
+
+.class-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 1024px) {
+    .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .class-header {
+        padding: 30px 0;
+        border-radius: 0 0 25px 25px;
+    }
+    
+    .class-title {
+        font-size: 2.4rem;
+    }
+    
+    .class-subtitle {
+        font-size: 1.1rem;
+        padding: 0 15px;
+    }
+    
+    .back-button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    
+    .intro-title {
+        font-size: 2rem;
+    }
+    
+    .subjects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .subject-card {
+        padding: 20px;
+    }
+    
+    .subject-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.6rem;
+    }
+    
+    .subject-name {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .class-title {
+        font-size: 2rem;
+    }
+    
+    .class-subtitle {
+        font-size: 1rem;
+    }
+    
+    .back-button {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .subject-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+    
+    .subject-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+    
+    .subject-name {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========== ACCESSIBILITY ========== */
+@media (prefers-reduced-motion: reduce) {
+    .subject-card, .back-button, .subject-icon, .subject-status {
+        transition: none;
+    }
+    
+    .subject-card:hover {
+        transform: none;
+    }
+}
+
+/* Focus styles */
+.subject-card:focus,
+.back-button:focus {
+    outline: 3px solid #4f46e5;
+    outline-offset: 3px;
+}
+
+/* Print styles */
+@media print {
+    .class-header, .class-footer {
+        box-shadow: none;
+    }
+    
+    .subject-card {
+        break-inside: avoid;
+        border: 1px solid #ccc;
+    }
+}
